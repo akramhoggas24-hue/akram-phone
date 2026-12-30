@@ -1,8 +1,13 @@
 {
   "name": "akram-phone",
+  "main": "worker.js",
   "compatibility_date": "2026-12-30",
   "workers_dev": true,
   "assets": {
     "directory": "./"
-  }
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ACCOUNTS", "class_name": "Accounts" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Accounts"] }]
 }
