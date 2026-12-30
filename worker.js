@@ -22,19 +22,21 @@ export class Accounts extends DurableObject{
   super(ctx,env);
   this.sql=ctx.storage.sql;
   this.hits=new Map();
-  this.sql.exec(`CREATE TABLE IF NOT EXISTS users(tel TEXT PRIMARY KEY,name TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,fav TEXT NOT NULL DEFAULT '[]',asked TEXT NOT NULL DEFAULT '[]',made INTEGER NOT NULL,fails INTEGER NOT NULL DEFAULT 0,until INTEGER NOT NULL DEFAULT 0,code TEXT,codeends INTEGER NOT NULL DEFAULT 0);
+  this.sql.exec(`CREATE TABLE IF NOT EXISTS users(tel TEXT PRIMARY KEY,name TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,fav TEXT NOT NULL DEFAULT '[]',made INTEGER NOT NULL,fails INTEGER NOT NULL DEFAULT 0,until INTEGER NOT NULL DEFAULT 0,code TEXT,codeends INTEGER NOT NULL DEFAULT 0);
    CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,tel TEXT NOT NULL,ends INTEGER NOT NULL);
-   CREATE INDEX IF NOT EXISTS bytel ON sessions(tel);`);
+   CREATE INDEX IF NOT EXISTS bytel ON sessions(tel);
+   CREATE TABLE IF NOT EXISTS orders(tel TEXT NOT NULL,id TEXT NOT NULL,made INTEGER NOT NULL,items TEXT NOT NULL,sold INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(tel,id));
+   CREATE INDEX IF NOT EXISTS bymade ON orders(made);`);
  }
  // عدد المحاولات من نفس الشبكة. في الذاكرة برك، ما نخزنوش عنوان الزبون
- busy(ip,max=30){
+ busy(ip,max=60){
   const now=Date.now(),a=(this.hits.get(ip)||[]).filter(t=>t>now-10*MIN);
   if(this.hits.size>5000)this.hits.clear();
   a.push(now);this.hits.set(ip,a);
   return a.length>max;
  }
  user(tel){return this.sql.exec('SELECT * FROM users WHERE tel=?',tel).toArray()[0]}
- view(u){return{ok:1,tel:u.tel,name:u.name,fav:JSON.parse(u.fav),asked:JSON.parse(u.asked)}}
+ view(u){return{ok:1,tel:u.tel,name:u.name,since:u.made,fav:JSON.parse(u.fav),orders:this.sql.exec('SELECT id,made,items,sold FROM orders WHERE tel=? ORDER BY made DESC',u.tel).toArray().map(o=>({id:o.id,t:o.made,sold:o.sold,items:JSON.parse(o.items)}))}}
  async start(tel){
   const token=random(32),id=await sha(token),now=Date.now();
   this.sql.exec('DELETE FROM sessions WHERE ends<?',now);
@@ -83,6 +85,19 @@ export class Accounts extends DurableObject{
   this.sql.exec('DELETE FROM sessions WHERE tel=?',tel);
   return{...this.view(u),token:await this.start(tel)};
  }
+ // بدّل كلمة السر من داخل الحساب: لازم القديمة، والأجهزة الأخرى تخرج
+ async change(ip,token,{old,pass}){
+  if(this.busy(ip))return{err:'slow'};
+  const s=await this.who(token);
+  if(!s||!this.user(s.tel))return{err:'out'};
+  const{u,locked}=this.attempt(s.tel);
+  if(locked)return{err:'locked'};
+  if(!same(await mix(old,u.salt),u.hash))return{err:'old'};
+  const salt=random(16),hash=await mix(pass,salt);
+  this.sql.exec('UPDATE users SET salt=?,hash=?,code=NULL,codeends=0,fails=0,until=0 WHERE tel=?',salt,hash,s.tel);
+  this.sql.exec('DELETE FROM sessions WHERE tel=?',s.tel);
+  return{ok:1,token:await this.start(s.tel)};
+ }
  async me(token){
   const s=await this.who(token),u=s&&this.user(s.tel);
   if(!u)return{err:'out'};
@@ -90,19 +105,33 @@ export class Accounts extends DurableObject{
   if(more)this.sql.exec('UPDATE sessions SET ends=? WHERE id=?',Date.now()+KEEP,s.id);
   return{...this.view(u),token:more?token:undefined};
  }
- async save(token,{name,fav,asked}){
+ async save(token,{name,fav}){
   const s=await this.who(token);
   if(!s||!this.user(s.tel))return{err:'out'};
   if(name)this.sql.exec('UPDATE users SET name=? WHERE tel=?',name,s.tel);
   if(fav)this.sql.exec('UPDATE users SET fav=? WHERE tel=?',JSON.stringify(fav),s.tel);
-  if(asked)this.sql.exec('UPDATE users SET asked=? WHERE tel=?',JSON.stringify(asked),s.tel);
+  return{ok:1};
+ }
+ // الطلب يتقيد كي يفتح الزبون واتساب. نخليو آخر 50 لكل زبون
+ async order(token,{id,t,items}){
+  const s=await this.who(token);
+  if(!s||!this.user(s.tel))return{err:'out'};
+  const now=Date.now();
+  this.sql.exec('INSERT INTO orders(tel,id,made,items) VALUES(?,?,?,?) ON CONFLICT DO NOTHING',s.tel,id,t>now-KEEP&&t<now?t:now,JSON.stringify(items));
+  this.sql.exec('DELETE FROM orders WHERE tel=? AND id NOT IN (SELECT id FROM orders WHERE tel=? ORDER BY sold DESC,made DESC LIMIT 50)',s.tel,s.tel);
+  return{ok:1};
+ }
+ async drop(token,id){
+  const s=await this.who(token);
+  if(!s)return{err:'out'};
+  this.sql.exec('DELETE FROM orders WHERE tel=? AND id=? AND sold=0',s.tel,id);
   return{ok:1};
  }
  async logout(token){if(token)this.sql.exec('DELETE FROM sessions WHERE id=?',await sha(token));return{ok:1}}
  async remove(token){
   const s=await this.who(token);
   if(!s)return{err:'out'};
-  this.ctx.storage.transactionSync(()=>{this.sql.exec('DELETE FROM sessions WHERE tel=?',s.tel);this.sql.exec('DELETE FROM users WHERE tel=?',s.tel)});
+  this.ctx.storage.transactionSync(()=>{for(const n of['sessions','orders','users'])this.sql.exec(`DELETE FROM ${n} WHERE tel=?`,s.tel)});
   return{ok:1};
  }
  // صاحب المحل: يشوف الزبائن، ويخرّج كود للي نسى كلمة السر
@@ -113,7 +142,14 @@ export class Accounts extends DurableObject{
  async clients(token){
   const s=await this.who(token);
   if(s?.tel!=='owner')return{err:'out'};
-  return{ok:1,all:this.sql.exec('SELECT tel,name,made FROM users ORDER BY made DESC LIMIT 500').toArray(),count:this.sql.exec('SELECT COUNT(*) n FROM users').one().n};
+  return{ok:1,all:this.sql.exec('SELECT tel,name,made FROM users ORDER BY made DESC LIMIT 500').toArray(),count:this.sql.exec('SELECT COUNT(*) n FROM users').one().n,
+   orders:this.sql.exec('SELECT o.tel,o.id,o.made,o.items,o.sold,u.name FROM orders o JOIN users u ON u.tel=o.tel ORDER BY o.made DESC LIMIT 300').toArray().map(o=>({...o,items:JSON.parse(o.items)}))};
+ }
+ async mark(token,{tel,id,sold}){
+  const s=await this.who(token);
+  if(s?.tel!=='owner')return{err:'out'};
+  this.sql.exec('UPDATE orders SET sold=? WHERE tel=? AND id=?',sold?1:0,tel,id);
+  return{ok:1};
  }
  async code(token,tel){
   const s=await this.who(token);
@@ -124,9 +160,10 @@ export class Accounts extends DurableObject{
  }
 }
 
-const TEL=/^0[567]\d{8}$/,PASS=/^[0-9a-f]{64}$/;
+const TEL=/^0[567]\d{8}$/,PASS=/^[0-9a-f]{64}$/,ID=/^[0-9a-f]{16}$/;
 const text=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n):'';
 const list=(v,n)=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.length<=160).slice(0,n):undefined;
+const goods=v=>Array.isArray(v)&&v.length>0&&v.length<=20&&v.every(x=>x&&typeof x.k==='string'&&x.k.length<=160&&Number.isInteger(x.p)&&x.p>=0&&x.p<1e8)&&v.map(x=>({k:text(x.k,160),p:x.p}));
 const cookie=(r,n)=>(r.headers.get('cookie')||'').split(/; */).find(c=>c.startsWith(n+'='))?.slice(n.length+1);
 const reply=(d,status=200,cookies=[])=>{
  const h=new Headers({'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});
@@ -153,15 +190,19 @@ const api=async(request,env,path)=>{
  if(raw.length>16_000)return reply({err:'bad'},413);
  let d;try{d=JSON.parse(raw)}catch{}
  if(!d||typeof d!=='object')return reply({err:'bad'},400);
- const tel=text(d.tel,20),name=text(d.name,40),pass=text(d.pass,64),account=TEL.test(tel)&&PASS.test(pass);
+ const tel=text(d.tel,20),name=text(d.name,40),pass=text(d.pass,64),id=text(d.id,16),account=TEL.test(tel)&&PASS.test(pass);
  if(path==='signup')return account&&name?send(await db.signup(ip,{tel,name,pass})):reply({err:'bad'},400);
  if(path==='login')return account?send(await db.login(ip,{tel,pass})):reply({err:'bad'},400);
  if(path==='reset')return account&&text(d.code,20)?send(await db.reset(ip,{tel,pass,code:text(d.code,20).toUpperCase()})):reply({err:'bad'},400);
- if(path==='save')return send(await db.save(mine,{name,fav:list(d.fav,60),asked:list(d.asked,20)}));
+ if(path==='pass'){const old=text(d.old,64);return PASS.test(old)&&PASS.test(pass)?send(await db.change(ip,mine,{old,pass})):reply({err:'bad'},400)}
+ if(path==='save')return send(await db.save(mine,{name,fav:list(d.fav,60)}));
+ if(path==='order'){const items=goods(d.items);return ID.test(id)&&items?send(await db.order(mine,{id,items,t:+d.t||0})):reply({err:'bad'},400)}
+ if(path==='drop')return ID.test(id)?send(await db.drop(mine,id)):reply({err:'bad'},400);
  if(path==='logout'){await db.logout(mine);return reply({ok:1},200,give('s','in'))}
  if(path==='remove'){const r=await db.remove(mine);return reply(r,200,give('s','in'))}
  if(path==='owner')return send(await db.claim(ip,text(d.key,80)),'o','own');
  if(path==='ownerout'){await db.logout(own);return reply({ok:1},200,give('o','own'))}
+ if(path==='mark')return TEL.test(tel)&&ID.test(id)?send(await db.mark(own,{tel,id,sold:d.sold}),'o','own'):reply({err:'bad'},400);
  if(path==='code')return TEL.test(tel)?send(await db.code(own,tel),'o','own'):reply({err:'bad'},400);
  return reply({err:'path'},404);
 };
