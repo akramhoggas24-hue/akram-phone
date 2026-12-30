@@ -44,11 +44,22 @@ header{background:var(--black);color:#fff;position:sticky;top:0;z-index:5}
 .ban h1{font-size:clamp(28px,5.4vw,50px);line-height:1.15;font-weight:700}
 .ban p{color:#d8d2c7}
 .ban img{width:100%;height:100%;max-height:360px;object-fit:cover;object-position:50% 40%;min-height:210px;display:block}
-.tools{display:flex;gap:10px;align-items:center;padding-block:18px 14px;flex-wrap:wrap}
-#tabs{display:flex;gap:8px;overflow-x:auto;flex:1 1 300px;scrollbar-width:none}
-#tabs button{flex:none;font:500 15px "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-#tabs button[aria-pressed=true]{background:var(--black);border-color:var(--black);color:#fff}
-select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;padding-inline-end:40px;flex:0 1 200px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1a18' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center/18px}
+.tools{display:flex;gap:10px;align-items:center;padding-block:20px 14px;flex-wrap:wrap}
+#cnt{flex:1;font-weight:600;font-size:17px}
+#fopen{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:600 15px "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+#fopen svg{width:21px}
+#on{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%}#on:empty{display:none}
+#on button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--black);color:#fff;font:500 15px "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+#on svg{width:16px;color:var(--gold);stroke-width:2.4}
+#flt{width:min(480px,100% - 32px)}
+.fl{padding:24px 28px 20px}.fl h2{font-size:23px}.fl h3{margin:20px 0 10px;font-size:15px;color:var(--soft);font-weight:500}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles button{display:grid;align-content:center;justify-items:start;text-align:start;min-height:60px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 16px/1.35 "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.tiles small{font-size:13px;font-weight:400;color:var(--soft)}
+.tiles button[aria-pressed=true]{border-color:var(--gold2);background:#fbf5ea;box-shadow:inset 0 0 0 1px var(--gold2)}
+.tiles button:disabled{opacity:.45;cursor:default}
+#flt .foot{margin-inline:0}.foot button{width:100%}
+button.old{border:0;background:none;font:500 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;text-decoration:underline;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 #list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 article{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
@@ -80,76 +91,104 @@ dialog::backdrop{background:#100f0db3}
 .x svg{width:22px}
 .fine{color:var(--soft);font-size:14px;padding-block:14px 44px}
 .none{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:12px;justify-items:start}
-.ask{background:var(--black);color:#fff;padding-block:clamp(36px,5vw,60px)}
-.ask .in,.swap .in,.where .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 56px;align-items:center}
-.ask p{color:#d8d2c7;margin-top:8px;max-width:46ch}
+.page .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 56px;align-items:start}
 form{display:grid;gap:12px}
 label{display:grid;gap:5px;font-weight:500}
-form input{font:inherit;width:100%;height:50px;border:1px solid #4a463e;border-radius:10px;padding:0 14px;background:#1f1d1a;color:#fff}
-form input::placeholder{color:#a8a196}
-.swap{background:#fff;border-top:1px solid var(--line);padding-block:clamp(36px,5vw,60px)}
-.swap p{color:var(--soft);margin-top:8px;max-width:46ch}
-.swap input,.swap select{width:100%;height:50px;border:1px solid #bdb8ae;border-radius:10px;background-color:#fff;color:var(--ink);text-overflow:ellipsis}
-.swap input::placeholder{color:#767168}
-.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+form input{font:inherit;width:100%;height:50px;border:1px solid #bdb8ae;border-radius:10px;padding:0 14px;background:#fff;color:var(--ink)}
+form input::placeholder{color:#767168}
+.page{padding-block:clamp(26px,5vw,60px)}
+.page p{color:var(--soft);margin-top:6px;max-width:46ch}
+.pic{display:block;width:100%;height:200px;object-fit:cover;object-position:50% 40%;border-radius:14px;margin-bottom:22px}
+.two{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:12px}
+.lab{display:grid;gap:5px;font-weight:500}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.three button{min-height:50px;padding:4px 6px;justify-items:center;text-align:center;font-size:15px;border-color:#bdb8ae}
+#want,.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;color:var(--ink);font:500 16px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+#want{min-height:64px;padding:6px 12px;border:1px solid #bdb8ae;border-radius:10px}
+#want>svg{width:22px;color:var(--soft)}#want>svg:first-child{width:26px;justify-self:center;color:var(--gold2)}
+#want img,.row img{width:52px;height:52px;object-fit:contain;display:block}
+#want small,.row small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.row{border:0;border-bottom:1px solid var(--line);padding:10px 28px;min-height:74px}
+.row b,#want b{font-weight:600}
+.row i{font-style:normal;font-weight:700;color:var(--gold2);white-space:nowrap}.row i small{display:inline;color:inherit;font-size:13px}
+.row[aria-pressed=true]{background:#fbf5ea;box-shadow:inset 4px 0 0 var(--gold2)}
+#pick{width:min(560px,100% - 32px)}#pick .x{z-index:2}#pick .foot{margin-inline:0;padding-block:4px}#pick .old{margin:0}
+.ph{position:sticky;top:0;z-index:1;background:#fff;padding:20px 28px 14px;border-bottom:1px solid var(--line)}.ph h2{font-size:23px}
+.seg{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:12px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1 0 auto;min-height:44px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 15px "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--black);color:#fff}
+#pl{min-height:470px}[hidden]{display:none!important}
 .old{display:flex;align-items:center;justify-content:center;min-height:44px;margin-bottom:-8px;font-weight:500;color:var(--gold2)}
-.ask :focus-visible,header :focus-visible{outline-color:var(--gold)}
-.where{background:#fff;padding-block:clamp(36px,5vw,60px)}
+header .call:focus-visible,header .seek :focus-visible{outline-color:var(--gold)}
 dl{margin:14px 0 0;display:grid;gap:12px}
 dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:500}
 .go{display:grid;gap:10px}
 .go .alt{background:#fff;border:1px solid var(--ink);color:var(--ink)}
-nav{display:none}
+nav{display:flex;gap:4px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:500;text-decoration:none;color:#d8d2c7}
+nav a[aria-current]{color:var(--black);background:var(--gold)}
+nav svg,nav a[href^=tel]{display:none}
+header nav a:focus-visible{outline-color:var(--gold)}
 @media(max-width:1000px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){
 .call span{display:none}.call{width:44px;height:44px;border:1px solid #3a362f;border-radius:50%;justify-content:center}
 .ban .in{display:block;padding:0}.ban img{position:absolute;inset:0;max-height:none;opacity:.55}
 .ban .say{position:relative;z-index:1;padding:96px 16px 20px;background:linear-gradient(transparent,#100f0dd9 60%)}
-.tools{padding-block:14px 12px}#tabs{flex-basis:100%;margin-inline:-16px;padding-inline:16px}select{flex:1}
+.tools{padding-block:14px 12px}.fl{padding:20px 16px 16px}.ph{padding:20px 16px 12px}.row{padding-inline:16px}
 #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{padding:12px}.price{font-size:19px}
-nav{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:5}
-nav a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px;font-size:13px;font-weight:500;text-decoration:none}
-nav svg{width:23px}
+body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav a,nav a[href^=tel]{display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px;padding:0;border-radius:0;font-size:13px;color:var(--soft);position:relative}
+nav a[aria-current]{background:none;color:var(--ink);font-weight:700}
+nav a[aria-current]::before{content:"";position:absolute;top:-1px;width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--gold2)}
+nav a[aria-current] svg{color:var(--gold2)}
+nav svg{display:block;width:23px}
 html:has(dialog[open]){overflow:hidden}
 dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:18px 18px 0 0}
 .box{display:block;padding:16px 16px 0}.box img{position:static;width:210px;margin:0 auto 10px;display:block}
 .box h2{font-size:23px;padding:0}.foot{margin-inline:-16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 }
+@media(max-width:350px){.row{grid-template-columns:52px minmax(0,1fr)}.row i{grid-column:2;margin-top:-8px}.seg button{padding:0 7px;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 </style>
 </head>
 <body>
 <header><div class="in">
   <div class="bar"><img src="img/logo.jpg" alt="لوغو أكرم فون" width="46" height="46"><div><b>أكرم فون</b><small>خنشلة</small></div>
+  <nav aria-label="القائمة">
+  <a href="#shop"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM10 20v-5h4v5"/></svg>المتجر</a>
+  <a href="#swap"><svg viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>بدّل</a>
+  <a href="#ask"><svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 9v6M9 12h6"/></svg>اطلب موديل</a>
+  <a href="#where"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>المحل</a>
+  <a href="tel:+213655999307"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.600a12 12 0 0 0 5.900 5.900L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></svg>اتصل</a>
+</nav>
   <a class="call" href="tel:+213655999307" aria-label="اتصل 0655 99 93 07"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.600a12 12 0 0 0 5.900 5.900L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></svg><span dir="ltr">0655 99 93 07</span></a></div>
-  <div class="seek"><input id="q" type="search" placeholder="حوس على تيليفون" aria-label="حوس على تيليفون"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></i></div>
+  <div class="seek" data-v="shop"><input id="q" type="search" placeholder="حوس على تيليفون" aria-label="حوس على تيليفون"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></i></div>
 </div></header>
 
 <main>
-<section class="ban"><div class="in">
+<section class="ban" data-v="shop"><div class="in">
   <div class="say"><h1>التيليفونات المتوفرة في المحل</h1><p>اضغط على التيليفون، شوف التفاصيل، واطلبو في واتساب.</p></div>
   <img src="img/shop.jpg" alt="ڤيترينة أكرم فون">
 </div></section>
 
-<div class="in" id="shop">
-  <div class="tools"><div id="tabs" role="group" aria-label="الماركة"></div>
-  <select id="cap" aria-label="الميزانية"><option value="0">كل الميزانيات</option><option value="50000">حتى 5 ملاين</option><option value="70000">حتى 7 ملاين</option><option value="90000">حتى 9 ملاين</option><option value="110000">حتى 11 مليون</option><option value="200000">حتى 20 مليون</option></select></div>
-  <div id="list" aria-live="polite"></div>
+<div class="in" id="shop" data-v="shop">
+  <div class="tools"><p id="cnt" role="status"></p><button type="button" id="fopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>تصفية</button><div id="on"></div></div>
+  <div id="list"></div>
   <p class="fine">آخر تحديث: 30 ديسمبر 2026. الصور رسمية تاع الموديل. إذا اللون ماشي مكتوب، اسألنا عليه. اطلب تصاور التيليفون في واتساب.</p>
 </div>
 
-<section class="swap" id="swap"><div class="in">
+<section class="page" id="swap" data-v="swap"><div class="in">
   <div><h2>بدّل تيليفونك</h2><p>قولنا واش عندك وواش تحب تدّي. الرسالة تتحضر في واتساب، وأنت تبعثها ونجاوبوك بالسومة.</p></div>
   <form id="sw">
-    <label for="mine">التيليفون اللي عندك<input id="mine" placeholder="مثال: iPhone 12 128"></label>
-    <div class="two"><label for="batt">الباتري %<input id="batt" inputmode="numeric" maxlength="3" placeholder="مثال: 85"></label>
-    <label for="cond">الحالة<select id="cond"><option>نقي</option><option>فيه خدوش</option><option>فيه كسرة ولا عيب</option></select></label></div>
-    <label for="want">التيليفون اللي تحبو<select id="want"><option value="">مازال ما اخترتش</option></select></label>
+    <div class="two"><label for="mine">التيليفون اللي عندك<input id="mine" placeholder="مثال: iPhone 12"></label>
+    <label for="batt">الباتري %<input id="batt" inputmode="numeric" maxlength="3" placeholder="85"></label></div>
+    <div class="lab"><span id="cn">الحالة</span><div class="tiles three" id="cond" role="group" aria-labelledby="cn"></div></div>
+    <div class="lab"><span id="wn">التيليفون اللي تحبو</span><button type="button" id="want" aria-haspopup="dialog" aria-labelledby="wn want"></button></div>
     <a class="btn" id="swsend" target="_blank" rel="noopener" href="https://wa.me/213655999307">ابعث في واتساب</a>
   </form>
 </div></section>
 
-<section class="ask" id="ask"><div class="in">
+<section class="page" id="ask" data-v="ask"><div class="in">
   <div><h2>ما لقيتش الموديل اللي تحوس عليه؟</h2><p>اكتب الموديل والميزانية. الرسالة تتحضر في واتساب، وأنت تبعثها.</p></div>
   <form id="f">
     <label for="model">الموديل<input id="model" placeholder="مثال: iPhone 14 Pro Max"></label>
@@ -158,8 +197,8 @@ dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:
   </form>
 </div></section>
 
-<section class="where" id="where"><div class="in">
-  <div><h2>المحل</h2><dl>
+<section class="page" id="where" data-v="where"><div class="in">
+  <div><img class="pic" src="img/shop.jpg" alt="ڤيترينة أكرم فون"><h2>المحل</h2><dl>
     <div><dt>العنوان</dt><dd>خنشلة، قدام مستشفى علي بوسحابة، بين لابو بن حورية ولاري عين طويلة</dd></div>
     <div><dt>التيليفون</dt><dd><bdi dir="ltr">0655 99 93 07</bdi></dd></div>
     <div><dt>إنستغرام</dt><dd><a target="_blank" rel="noopener" href="https://www.instagram.com/akram_phone40/"><bdi dir="ltr">@akram_phone40</bdi></a></dd></div>
@@ -169,13 +208,21 @@ dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:
 </div></section>
 </main>
 
-<nav aria-label="القائمة">
-  <a href="#shop"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM10 20v-5h4v5"/></svg>المتجر</a>
-  <a href="#swap"><svg viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>بدّل</a>
-  <a href="#ask"><svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 9v6M9 12h6"/></svg>اطلب موديل</a>
-  <a href="#where"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>المحل</a>
-  <a href="tel:+213655999307"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.600a12 12 0 0 0 5.900 5.900L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></svg>اتصل</a>
-</nav>
+
+<dialog id="flt" aria-labelledby="fltn">
+  <div class="x"><button type="button" data-x aria-label="سكّر"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="fl"><h2 id="fltn">تصفية</h2>
+  <h3 id="fkn">الماركة</h3><div class="tiles" id="fk" role="group" aria-labelledby="fkn"></div>
+  <h3 id="fcn">الميزانية</h3><div class="tiles" id="fc" role="group" aria-labelledby="fcn"></div></div>
+  <div class="foot"><button type="button" class="btn" id="fgo"></button><button type="button" class="old" id="fclr">امسح التصفية</button></div>
+</dialog>
+
+<dialog id="pick" aria-labelledby="pickn">
+  <div class="x"><button type="button" data-x aria-label="سكّر"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="ph"><h2 id="pickn">اختار التيليفون</h2><div class="seg" id="pk" role="group" aria-label="الماركة"></div></div>
+  <div id="pl"></div>
+  <div class="foot"><button type="button" class="old" id="pnone">مازال ما اخترتش</button></div>
+</dialog>
 
 <dialog id="box" aria-labelledby="boxn">
   <div class="x"><button type="button" id="shut" aria-label="سكّر"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
@@ -210,13 +257,22 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const da=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-let kind='';
-$('tabs').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${!k}">${k||'الكل'}</button>`).join('');
+let kind='',cap=0;
+const caps=[0,50000,70000,90000,110000,200000];
+const mil=n=>'حتى '+n/10000+(n<110000?' ملاين':' مليون');
+const say=n=>n===1?'تيليفون واحد':n===2?'زوج تيليفونات':n+(n&&n<11?' تيليفونات':' تيليفون');
+const hit=(p,k,c)=>(!k||p.k===k)&&(!c||(p.p&&p.p<=c))&&$('q').value.trim().toLowerCase().split(/\s+/).every(w=>(p.n+' '+p.s).toLowerCase().includes(w));
+const many=(k,c)=>phones.reduce((s,p)=>s+(hit(p,k,c)?p.c||1:0),0);
 const price=p=>`<p class="price">${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>دج</small>`:'اسأل على السومة'}</p>`;
 const ltr=s=>esc(s).replace(/\[(.+?)\]/g,'<bdi dir="ltr">$1</bdi>');
 const show=()=>{
- const q=$('q').value.trim().toLowerCase().split(/\s+/),cap=+$('cap').value;
- $('list').innerHTML=phones.map((p,i)=>(!kind||p.k===kind)&&(!cap||(p.p&&p.p<=cap))&&q.every(w=>(p.n+' '+p.s).toLowerCase().includes(w))?`<article>
+ const n=many(kind,cap),X='<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+ $('cnt').textContent=say(n)+' في المحل';
+ $('on').innerHTML=(kind?`<button type="button" data-off="k" aria-label="نحّي ${kind}">${kind}${X}</button>`:'')+(cap?`<button type="button" data-off="c" aria-label="نحّي ${mil(cap)}">${mil(cap)}${X}</button>`:'');
+ $('fk').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>{const m=many(k,cap);return `<button type="button" data-k="${k}" aria-pressed="${k===kind}"${m||k===kind?'':' disabled'}>${k||'الكل'}<small>${m?say(m):'ما كاينش'}</small></button>`}).join('');
+ $('fc').innerHTML=caps.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cap}"${many(kind,c)||c===cap?'':' disabled'}>${c?mil(c):'الكل'}<small>${c?`<bdi dir="ltr">${da(c)}</bdi> دج`:'بلا حد'}</small></button>`).join('');
+ $('fgo').textContent=n?'شوف '+say(n):'ما كاين والو';$('fclr').hidden=!kind&&!cap;
+ $('list').innerHTML=phones.map((p,i)=>hit(p,kind,cap)?`<article>
 <img src="img/${p.i}.jpg" alt="" width="300" height="300"><h3><bdi dir="ltr">${esc(p.n)}</bdi></h3>
 <p class="spec">${[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&'باتري '+esc(p.b),p.l&&esc(p.l),p.x&&esc(p.x)].filter(Boolean).join(' · ')}</p>
 <p class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.500 5 5L20 6.500"/></svg>متوفر${p.c?` · ${p.c===2?"زوج":p.c} حبات`:''}</p>
@@ -232,25 +288,64 @@ const open=p=>{
  $('box').showModal();$('box').scrollTop=0;
 };
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(phones[b.dataset.i])};
-$('box').onclick=e=>{const w=e.target.closest('[data-w]');if(w){$('want').value=w.dataset.w;swap()}
+$('box').onclick=e=>{const w=e.target.closest('[data-w]');if(w){want=+w.dataset.w;swap()}
  if(w||e.target===$('box')||e.target.closest('#shut'))$('box').close()};
-const iso=s=>'\u2066'+s+'\u2069';
-$('want').append(...phones.map((p,i)=>new Option([iso(p.n+' '+p.s.replace(/ /g,'\u00a0')),p.p&&iso(da(p.p))+' دج'].filter(Boolean).join(' · '),i)));
+const states=['نظيف','فيه خدوش','فيه عيب'];
+let want=-1,state=0,brand='';
+const sub=p=>[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&'باتري '+esc(p.b),p.l&&esc(p.l)].filter(Boolean).join(' · ');
 const swap=()=>{
- const m=$('mine').value.trim(),b=+$('batt').value.replace(/\D/g,''),p=phones[$('want').value];
- $('swsend').href=wa(`السلام، حاب نبدّل ${m||'تيليفوني'}${b&&b<=100?`، الباتري ${b}%`:''}، الحالة: ${$('cond').value}. ${p?`ونحب ندّي ${[p.n,p.s,p.l].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:''}. شحال نزيد؟`:'شحال يسوى؟'}`);
+ const m=$('mine').value.trim(),b=+$('batt').value.replace(/\D/g,''),p=phones[want],go='<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>';
+ $('cond').innerHTML=states.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===state}">${s}</button>`).join('');
+ $('want').innerHTML=p?`<img src="img/${p.i}.jpg" alt="" width="52" height="52"><span><b><bdi dir="ltr">${esc(p.n)}</bdi></b><small>${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> دج · `:''}${p.l?esc(p.l):''}</small></span>${go}`
+  :`<svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg><span>اختار من تيليفونات المحل</span>${go}`;
+ $('swsend').href=wa(`السلام، حاب نبدّل ${m||'تيليفوني'}${b&&b<=100?`، الباتري ${b}%`:''}، الحالة: ${states[state]}. ${p?`ونحب ندّي ${[p.n,p.s,p.l].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:''}. شحال نزيد؟`:'شحال يسوى؟'}`);
+};
+const rows=()=>{
+ $('pk').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===brand}">${k||'الكل'}</button>`).join('');
+ $('pl').innerHTML=phones.map((p,i)=>!brand||p.k===brand?`<button type="button" class="row" data-r="${i}" aria-pressed="${i===want}"><img src="img/${p.i}.jpg" alt="" width="52" height="52"><span><b><bdi dir="ltr">${esc(p.n)}</bdi></b><small>${sub(p)}</small></span><i>${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>دج</small>`:'اسأل'}</i></button>`:'').join('');
+};
+$('cond').onclick=e=>{const b=e.target.closest('button');if(!b)return;state=+b.dataset.s;swap();$('cond').children[state].focus({preventScroll:true})};
+$('want').onclick=()=>{brand='';rows();$('pick').showModal();$('pick').scrollTop=0};
+$('pick').onclick=e=>{
+ const k=e.target.closest('#pk button'),r=e.target.closest('.row');
+ if(k){brand=k.dataset.k;rows();$('pick').scrollTop=0;$('pk').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
+ if(r)want=+r.dataset.r;else if(e.target.closest('#pnone'))want=-1;else if(e.target!==$('pick')&&!e.target.closest('[data-x]'))return;
+ swap();$('pick').close();
 };
 const link=()=>{
  const m=$('model').value.trim(),b=$('budget').value.replace(/\D/g,'');
  $('send').href=wa(`السلام، نحوس على ${m||'تيليفون'}${b?`، والميزانية ${da(b)} دج`:''}. كي يدخل عيطلي.`);
 };
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);show()};
-$('q').oninput=$('cap').onchange=show;
+$('fopen').onclick=()=>{$('flt').showModal();$('flt').scrollTop=0};
+$('flt').onclick=e=>{
+ const b=e.target.closest('.tiles button');
+ if(b){const g=b.parentNode.id,v=b.dataset.k??b.dataset.c;if(g==='fk')kind=v;else cap=+v;show();$(g).querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
+ if(e.target.closest('#fclr')){kind='';cap=0;show();$('fgo').focus({preventScroll:true});return}
+ if(e.target===$('flt')||e.target.closest('[data-x],#fgo')){$('flt').close();if(e.target.closest('#fgo'))$('shop').scrollIntoView()}
+};
+$('on').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.off==='k')kind='';else cap=0;show();$('fopen').focus({preventScroll:true})};
+$('q').oninput=show;
 $('f').oninput=link;
 $('sw').oninput=swap;
 $('sw').onsubmit=e=>{e.preventDefault();$('swsend').click()};
 $('f').onsubmit=e=>{e.preventDefault();$('send').click()};
 show();link();swap();
+const views=['shop','swap','ask','where'];
+let at='',keep=0;
+const go=()=>{
+ const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'shop';
+ if(v===at){scrollTo(0,0);return}
+ if(at==='shop')keep=pos;
+ at=v;
+ for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!==v;
+ for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ scrollTo(0,v==='shop'?keep:0);
+};
+let pos=0;
+addEventListener('scroll',()=>{if(at==='shop'&&location.hash.slice(1)in{'':1,shop:1})pos=scrollY},{passive:true});
+document.querySelector('nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==='#'+at){e.preventDefault();scrollTo(0,0)}};
+history.scrollRestoration='manual';
+addEventListener('hashchange',go);go();
 }
 </script>
 </body>
