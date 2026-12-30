@@ -2,8 +2,11 @@
 import {DurableObject} from 'cloudflare:workers';
 
 const MIN=60_000,DAY=1440*MIN,KEEP=90*DAY;
-// بصمة مفتاح صاحب المحل. المفتاح روحو ماشي مكتوب هنا
+// بصمة مفتاح صاحب المحل. المفتاح روحو ماشي مكتوب هنا.
+// إذا تسرّب المفتاح: بدّل البصمة، وبدّل BOSS (مثلا owner2) باش يخرجو الأجهزة القديمة
 const OWNER='3365b95cba3b15be13266c66246d611fc93e686ed9d826aab39b597448931982';
+
+const BOSS='owner';
 
 const enc=new TextEncoder();
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -29,12 +32,15 @@ export class Accounts extends DurableObject{
    CREATE INDEX IF NOT EXISTS bymade ON orders(made);`);
  }
  // عدد المحاولات من نفس الشبكة. في الذاكرة برك، ما نخزنوش عنوان الزبون
- busy(ip,max=60){
-  const now=Date.now(),a=(this.hits.get(ip)||[]).filter(t=>t>now-10*MIN);
-  if(this.hits.size>5000)this.hits.clear();
-  a.push(now);this.hits.set(ip,a);
-  return a.length>max;
+ busy(who,max=60){
+  const now=Date.now(),a=(this.hits.get(who)||[]).filter(t=>t>now-10*MIN);
+  if(a.length>=max)return true;
+  if(this.hits.size>5000){for(const[k,v]of this.hits)if(v.at(-1)<now-10*MIN)this.hits.delete(k);if(this.hits.size>5000)this.hits.clear()}
+  a.push(now);this.hits.set(who,a);
+  return false;
  }
+ // حساب واحد ما يقدرش يعمّر القاعدة
+ flood(s){return this.busy('t'+s.tel,120)}
  user(tel){return this.sql.exec('SELECT * FROM users WHERE tel=?',tel).toArray()[0]}
  view(u){return{ok:1,tel:u.tel,name:u.name,since:u.made,fav:JSON.parse(u.fav),orders:this.sql.exec('SELECT id,made,items,sold FROM orders WHERE tel=? ORDER BY made DESC',u.tel).toArray().map(o=>({id:o.id,t:o.made,sold:o.sold,items:JSON.parse(o.items)}))}}
  async start(tel){
@@ -108,6 +114,7 @@ export class Accounts extends DurableObject{
  async save(token,{name,fav}){
   const s=await this.who(token);
   if(!s||!this.user(s.tel))return{err:'out'};
+  if(this.flood(s))return{err:'slow'};
   if(name)this.sql.exec('UPDATE users SET name=? WHERE tel=?',name,s.tel);
   if(fav)this.sql.exec('UPDATE users SET fav=? WHERE tel=?',JSON.stringify(fav),s.tel);
   return{ok:1};
@@ -116,6 +123,7 @@ export class Accounts extends DurableObject{
  async order(token,{id,t,items}){
   const s=await this.who(token);
   if(!s||!this.user(s.tel))return{err:'out'};
+  if(this.flood(s))return{err:'slow'};
   const now=Date.now();
   this.sql.exec('INSERT INTO orders(tel,id,made,items) VALUES(?,?,?,?) ON CONFLICT DO NOTHING',s.tel,id,t>now-KEEP&&t<now?t:now,JSON.stringify(items));
   this.sql.exec('DELETE FROM orders WHERE tel=? AND id NOT IN (SELECT id FROM orders WHERE tel=? ORDER BY sold DESC,made DESC LIMIT 50)',s.tel,s.tel);
@@ -124,6 +132,7 @@ export class Accounts extends DurableObject{
  async drop(token,id){
   const s=await this.who(token);
   if(!s)return{err:'out'};
+  if(this.flood(s))return{err:'slow'};
   this.sql.exec('DELETE FROM orders WHERE tel=? AND id=? AND sold=0',s.tel,id);
   return{ok:1};
  }
@@ -137,23 +146,23 @@ export class Accounts extends DurableObject{
  // صاحب المحل: يشوف الزبائن، ويخرّج كود للي نسى كلمة السر
  async claim(ip,key){
   if(this.busy(ip+'o',10))return{err:'slow'};
-  return same(await sha(key),OWNER)?{ok:1,token:await this.start('owner')}:{err:'wrong'};
+  return same(await sha(key),OWNER)?{ok:1,token:await this.start(BOSS)}:{err:'wrong'};
  }
  async clients(token){
   const s=await this.who(token);
-  if(s?.tel!=='owner')return{err:'out'};
+  if(s?.tel!==BOSS)return{err:'out'};
   return{ok:1,all:this.sql.exec('SELECT tel,name,made FROM users ORDER BY made DESC LIMIT 500').toArray(),count:this.sql.exec('SELECT COUNT(*) n FROM users').one().n,
    orders:this.sql.exec('SELECT o.tel,o.id,o.made,o.items,o.sold,u.name FROM orders o JOIN users u ON u.tel=o.tel ORDER BY o.made DESC LIMIT 300').toArray().map(o=>({...o,items:JSON.parse(o.items)}))};
  }
  async mark(token,{tel,id,sold}){
   const s=await this.who(token);
-  if(s?.tel!=='owner')return{err:'out'};
+  if(s?.tel!==BOSS)return{err:'out'};
   this.sql.exec('UPDATE orders SET sold=? WHERE tel=? AND id=?',sold?1:0,tel,id);
   return{ok:1};
  }
  async code(token,tel){
   const s=await this.who(token);
-  if(s?.tel!=='owner')return{err:'out'};
+  if(s?.tel!==BOSS)return{err:'out'};
   const code=[...crypto.getRandomValues(new Uint8Array(24))].filter(x=>x<ABC.length*8).slice(0,8).map(x=>ABC[x%ABC.length]).join('');
   const done=this.sql.exec('UPDATE users SET code=?,codeends=?,fails=0,until=0 WHERE tel=? RETURNING tel',await sha(tel+code),Date.now()+DAY,tel).toArray().length;
   return done?{ok:1,code}:{err:'out'};
@@ -173,8 +182,15 @@ const reply=(d,status=200,cookies=[])=>{
 // الكوكي المهمة ما يقدرش الجافاسكريبت يقراها. الثانية (in) تقول للصفحة بلي كاين حساب مفتوح، برك
 const give=(n,flag,token)=>{const a=`; Path=/; Secure; SameSite=Lax; Max-Age=${token?KEEP/1000:0}`;return[`__Host-${n}=${token||''}; HttpOnly${a}`,`${flag}=${token?1:''}${a}`]};
 
+// خط IPv6 واحد عندو ملايين العناوين: نحسبوه كواحد (أول 4 أجزاء)
+const line=ip=>{
+ if(!ip.includes(':'))return ip;
+ const[a,b]=ip.split('::'),x=a.split(':').filter(Boolean),y=(b||'').split(':').filter(Boolean);
+ return[...x,...Array(b===undefined?0:Math.max(0,8-x.length-y.length)).fill('0'),...y].slice(0,4).map(v=>parseInt(v,16)).join(':');
+};
+
 const api=async(request,env,path)=>{
- const db=env.ACCOUNTS.get(env.ACCOUNTS.idFromName('shop'),{locationHint:'weur'}),ip=request.headers.get('cf-connecting-ip')||'-';
+ const db=env.ACCOUNTS.get(env.ACCOUNTS.idFromName('shop'),{locationHint:'weur'}),ip=line(request.headers.get('cf-connecting-ip')||'-');
  const mine=cookie(request,'__Host-s'),own=cookie(request,'__Host-o');
  const send=(r,n='s',flag='in')=>{const{token,...d}=r;return reply(d,200,token?give(n,flag,token):r.err==='out'?give(n,flag):[])};
  if(request.method==='GET'){
@@ -210,7 +226,8 @@ const api=async(request,env,path)=>{
 export default{
  async fetch(request,env){
   const{pathname}=new URL(request.url);
-  if(!pathname.startsWith('/api/'))return new Response('Not found',{status:404});
+  // عنوان غالط: الزبون يروح للمحل ديراكت
+  if(!pathname.startsWith('/api/'))return request.method==='GET'&&(request.headers.get('accept')||'').includes('text/html')?Response.redirect(new URL('/',request.url),302):new Response('Not found',{status:404});
   try{return await api(request,env,pathname.slice(5))}
   catch(e){console.error(JSON.stringify({path:pathname,error:String(e?.message||e)}));return reply({err:'off'},500)}
  }
