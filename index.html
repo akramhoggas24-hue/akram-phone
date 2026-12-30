@@ -34,6 +34,7 @@ header{background:var(--black);color:#fff;position:sticky;top:0;z-index:5}
 .bar small{display:block;color:var(--gold);font-size:13px}
 .call{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600}
 .call svg{width:20px;color:var(--gold)}
+#lg{min-height:44px;padding:0 14px;border:1px solid #3a362f;border-radius:22px;background:none;color:#fff;font:500 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
 .seek{position:relative;padding-bottom:12px}
 .seek input{width:100%;height:50px;border:0;border-radius:25px;padding:0 20px;padding-inline-end:62px;font:inherit;background:#fff;color:var(--ink)}
 .seek i{position:absolute;top:4px;inset-inline-end:4px;width:42px;height:42px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--black);pointer-events:none}
@@ -98,10 +99,12 @@ form input{font:inherit;width:100%;height:50px;border:1px solid #bdb8ae;border-r
 form input::placeholder{color:#767168}
 .page{padding-block:clamp(26px,5vw,60px)}
 .page p{color:var(--soft);margin-top:6px;max-width:46ch}
+.page .note{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border:1px solid var(--gold);border-radius:10px;background:#fbf5ea;color:var(--ink);font-weight:500}
+.note svg{flex:none;width:20px;color:var(--gold2);stroke-width:2.4}
 .pic{display:block;width:100%;height:200px;object-fit:cover;object-position:50% 40%;border-radius:14px;margin-bottom:22px}
 .two{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:12px}
 .lab{display:grid;gap:5px;font-weight:500}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}.three button{min-height:50px;padding:4px 6px;justify-items:center;text-align:center;font-size:15px;border-color:#bdb8ae}
+#cond button{min-height:50px;padding:4px 6px;justify-items:center;text-align:center;font-size:15px;border-color:#bdb8ae}
 #want,.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;color:var(--ink);font:500 16px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
 #want{min-height:64px;padding:6px 12px;border:1px solid #bdb8ae;border-radius:10px}
 #want>svg{width:22px;color:var(--soft)}#want>svg:first-child{width:26px;justify-self:center;color:var(--gold2)}
@@ -110,7 +113,8 @@ form input::placeholder{color:#767168}
 .row{border:0;border-bottom:1px solid var(--line);padding:10px 28px;min-height:74px}
 .row b,#want b{font-weight:600}
 .row i{font-style:normal;font-weight:700;color:var(--gold2);white-space:nowrap}.row i small{display:inline;color:inherit;font-size:13px}
-.row[aria-pressed=true]{background:#fbf5ea;box-shadow:inset 4px 0 0 var(--gold2)}
+.row[aria-pressed=true]{background:#fbf5ea;box-shadow:inset -4px 0 0 var(--gold2)}[dir=ltr] .row[aria-pressed=true]{box-shadow:inset 4px 0 0 var(--gold2)}
+[dir=ltr] #want>svg:last-child{transform:scaleX(-1)}
 #pick{width:min(560px,100% - 32px)}#pick .x{z-index:2}#pick .foot{margin-inline:0;padding-block:4px}#pick .old{margin:0}
 .ph{position:sticky;top:0;z-index:1;background:#fff;padding:20px 28px 14px;border-bottom:1px solid var(--line)}.ph h2{font-size:23px}
 .seg{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:12px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
@@ -118,7 +122,7 @@ form input::placeholder{color:#767168}
 .seg button[aria-pressed=true]{background:var(--black);color:#fff}
 #pl{min-height:470px}[hidden]{display:none!important}
 .old{display:flex;align-items:center;justify-content:center;min-height:44px;margin-bottom:-8px;font-weight:500;color:var(--gold2)}
-header .call:focus-visible,header .seek :focus-visible{outline-color:var(--gold)}
+header .call:focus-visible,header #lg:focus-visible,header .seek :focus-visible{outline-color:var(--gold)}
 dl{margin:14px 0 0;display:grid;gap:12px}
 dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:500}
 .go{display:grid;gap:10px}
@@ -143,11 +147,11 @@ nav a[aria-current]::before{content:"";position:absolute;top:-1px;width:34px;hei
 nav a[aria-current] svg{color:var(--gold2)}
 nav svg{display:block;width:23px}
 html:has(dialog[open]){overflow:hidden}
-dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:18px 18px 0 0}
+#flt,#pick,dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:18px 18px 0 0}
 .box{display:block;padding:16px 16px 0}.box img{position:static;width:210px;margin:0 auto 10px;display:block}
 .box h2{font-size:23px;padding:0}.foot{margin-inline:-16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 }
-@media(max-width:350px){.row{grid-template-columns:52px minmax(0,1fr)}.row i{grid-column:2;margin-top:-8px}.seg button{padding:0 7px;font-size:14px}}
+@media(max-width:350px){.bar{gap:8px}.bar b{font-size:16px}#lg{padding:0 10px;font-size:13px}.row{grid-template-columns:52px minmax(0,1fr)}.row i{grid-column:2;margin-top:-8px}.seg button{padding:0 7px;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 </style>
 </head>
@@ -161,6 +165,7 @@ dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:
   <a href="#where"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>المحل</a>
   <a href="tel:+213655999307"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.600a12 12 0 0 0 5.900 5.900L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></svg>اتصل</a>
 </nav>
+  <button type="button" id="lg"></button>
   <a class="call" href="tel:+213655999307" aria-label="اتصل 0655 99 93 07"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.600a12 12 0 0 0 5.900 5.900L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></svg><span dir="ltr">0655 99 93 07</span></a></div>
   <div class="seek" data-v="shop"><input id="q" type="search" placeholder="حوس على تيليفون" aria-label="حوس على تيليفون"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></i></div>
 </div></header>
@@ -178,11 +183,12 @@ dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:
 </div>
 
 <section class="page" id="swap" data-v="swap"><div class="in">
-  <div><h2>بدّل تيليفونك</h2><p>قولنا واش عندك وواش تحب تدّي. الرسالة تتحضر في واتساب، وأنت تبعثها ونجاوبوك بالسومة.</p></div>
+  <div><h2>بدّل تيليفونك</h2><p>قولنا واش عندك وواش تحب تدّي. الرسالة تتحضر في واتساب، وأنت تبعثها ونجاوبوك بالسومة.</p>
+  <p class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800v.01"/></svg><span>خدش خفيف عادي. التيليفون المعاود ما نقبلوهش.</span></p></div>
   <form id="sw">
     <div class="two"><label for="mine">التيليفون اللي عندك<input id="mine" placeholder="مثال: iPhone 12"></label>
     <label for="batt">الباتري %<input id="batt" inputmode="numeric" maxlength="3" placeholder="85"></label></div>
-    <div class="lab"><span id="cn">الحالة</span><div class="tiles three" id="cond" role="group" aria-labelledby="cn"></div></div>
+    <div class="lab"><span id="cn">الحالة</span><div class="tiles" id="cond" role="group" aria-labelledby="cn"></div></div>
     <div class="lab"><span id="wn">التيليفون اللي تحبو</span><button type="button" id="want" aria-haspopup="dialog" aria-labelledby="wn want"></button></div>
     <a class="btn" id="swsend" target="_blank" rel="noopener" href="https://wa.me/213655999307">ابعث في واتساب</a>
   </form>
@@ -253,56 +259,84 @@ const phones=[
  {n:'Honor X50',k:'Honor',s:'12 / 256 GB',c:2,l:'أسود',p:46000,i:'honor-x50-black'},
  {n:'Honor X50',k:'Honor',s:'8 / 128 GB',l:'برتقالي',p:42000,i:'honor-x50'},
 ];
+// الترجمة: كل كلمة جديدة بالعربية في الصفحة لازم يكون عندها سطر هنا
+const FR={
+'لوغو أكرم فون':'Logo Akram Phone','أكرم فون':'Akram Phone','خنشلة':'Khenchela','ڤيترينة أكرم فون':'Vitrine Akram Phone','القائمة':'Menu',
+'المتجر':'Boutique','بدّل':'Échange','اطلب موديل':'Demander','المحل':'Magasin','اتصل':'Appeler','اتصل 0655 99 93 07':'Appeler le 0655 99 93 07',
+'حوس على تيليفون':'Rechercher un téléphone','التيليفونات المتوفرة في المحل':'Téléphones disponibles en magasin',
+'اضغط على التيليفون، شوف التفاصيل، واطلبو في واتساب.':'Choisissez un téléphone, voyez les détails et commandez sur WhatsApp.',
+'تصفية':'Filtrer','الماركة':'Marque','الميزانية':'Budget','امسح التصفية':'Effacer les filtres','الكل':'Tout','بلا حد':'Sans limite','ما كاينش':'Aucun','ما كاين والو':'Aucun téléphone','سكّر':'Fermer',
+'آخر تحديث: 30 ديسمبر 2026. الصور رسمية تاع الموديل. إذا اللون ماشي مكتوب، اسألنا عليه. اطلب تصاور التيليفون في واتساب.':"Mise à jour : 30 décembre 2026. Les photos sont celles du modèle officiel. Si la couleur n'est pas indiquée, demandez-nous. Vous pouvez demander les photos du téléphone sur WhatsApp.",
+'بدّل تيليفونك':'Échangez votre téléphone',
+'قولنا واش عندك وواش تحب تدّي. الرسالة تتحضر في واتساب، وأنت تبعثها ونجاوبوك بالسومة.':"Dites-nous ce que vous avez et ce que vous voulez. Le message se prépare dans WhatsApp, vous l'envoyez et on vous répond avec le prix.",
+'خدش خفيف عادي. التيليفون المعاود ما نقبلوهش.':"Une légère rayure ne pose pas de problème. Nous n'acceptons pas les téléphones réparés ou reconditionnés.",'نظيف':'Propre','فيه خدوش خفيفة':'Rayures légères',
+'التيليفون اللي عندك':'Votre téléphone','مثال: iPhone 12':'Ex. : iPhone 12','الباتري %':'Batterie %','التيليفون اللي تحبو':'Le téléphone que vous voulez','اختار من تيليفونات المحل':'Choisir un téléphone du magasin','ابعث في واتساب':'Envoyer sur WhatsApp',
+'اختار التيليفون':'Choisir le téléphone','مازال ما اخترتش':'Pas encore choisi',
+'ما لقيتش الموديل اللي تحوس عليه؟':'Vous ne trouvez pas votre modèle ?','اكتب الموديل والميزانية. الرسالة تتحضر في واتساب، وأنت تبعثها.':"Écrivez le modèle et le budget. Le message se prépare dans WhatsApp, vous l'envoyez.",
+'الموديل':'Modèle','مثال: iPhone 14 Pro Max':'Ex. : iPhone 14 Pro Max','الميزانية بالدينار':'Budget en dinars','مثال: 130000':'Ex. : 130000','اطلب في واتساب':'Commander sur WhatsApp',
+'العنوان':'Adresse','خنشلة، قدام مستشفى علي بوسحابة، بين لابو بن حورية ولاري عين طويلة':"Khenchela, en face de l'hôpital Ali Boushaba, entre le labo Ben Houria et l'arrêt Aïn Touila",'التيليفون':'Téléphone','إنستغرام':'Instagram','اتصل بالمحل':'Appeler le magasin','وصّلني للمحل':'Itinéraire',
+'دج':'DA','اسأل':'Sur demande','اسأل على السومة':'Prix sur demande','متوفر':'Disponible','شوف التفاصيل':'Voir les détails','ما كاينش درك.':'Pas disponible pour le moment.','اطلبو ونعيطولك كي يدخل.':"Faites une demande, on vous appelle dès qu'il arrive.",'اطلب الموديل':'Demander ce modèle',
+'الرام / التخزين':'RAM / Stockage','التخزين':'Stockage','الباتري':'Batterie','اللون':'Couleur','الحالة':'État','عندك تيليفون قديم؟ بدّلو':'Un ancien téléphone ? Échangez-le',
+'أكرم فون خنشلة | التيليفونات المتوفرة بالسومة':'Akram Phone Khenchela | Téléphones disponibles et prix'};
+// كلمات التيليفونات (الألوان والحالة)
+const WORDS={'غير مستعمل':'Non utilisé','مع العلبة':'Avec boîte','نسخة صينية':'Version chinoise','أوروبي':'Version européenne','برتقالي':'Orange','جرافيت':'Graphite','ذهبي':'Doré','فضي':'Argent','رمادي':'Gris','أسود':'Noir','أبيض':'Blanc','أزرق':'Bleu','أخضر':'Vert','أحمر':'Rouge','وردي':'Rose','بنفسجي':'Violet','أصفر':'Jaune',' و':' et '};
+let fr=false;
+const t=s=>fr?FR[s]??s:s;
+const tr=s=>{if(fr&&s)for(const w in WORDS)s=s.replaceAll(w,WORDS[w]);return s};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const da=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 let kind='',cap=0;
 const caps=[0,50000,70000,90000,110000,200000];
-const mil=n=>'حتى '+n/10000+(n<110000?' ملاين':' مليون');
-const say=n=>n===1?'تيليفون واحد':n===2?'زوج تيليفونات':n+(n&&n<11?' تيليفونات':' تيليفون');
+const mil=n=>fr?`Max ${n/10000} millions`:'حتى '+n/10000+(n<110000?' ملاين':' مليون');
+const say=n=>fr?n+' téléphone'+(n>1?'s':''):n===1?'تيليفون واحد':n===2?'زوج تيليفونات':n+(n&&n<11?' تيليفونات':' تيليفون');
+const qty=c=>fr?c+' pièces':(c===2?'زوج':c)+' حبات';
 const hit=(p,k,c)=>(!k||p.k===k)&&(!c||(p.p&&p.p<=c))&&$('q').value.trim().toLowerCase().split(/\s+/).every(w=>(p.n+' '+p.s).toLowerCase().includes(w));
 const many=(k,c)=>phones.reduce((s,p)=>s+(hit(p,k,c)?p.c||1:0),0);
-const price=p=>`<p class="price">${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>دج</small>`:'اسأل على السومة'}</p>`;
+const bat=p=>(fr?'Batterie ':'باتري ')+esc(tr(p.b));
+const price=p=>`<p class="price">${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>${t('دج')}</small>`:t('اسأل على السومة')}</p>`;
 const ltr=s=>esc(s).replace(/\[(.+?)\]/g,'<bdi dir="ltr">$1</bdi>');
 const show=()=>{
  const n=many(kind,cap),X='<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>';
- $('cnt').textContent=say(n)+' في المحل';
- $('on').innerHTML=(kind?`<button type="button" data-off="k" aria-label="نحّي ${kind}">${kind}${X}</button>`:'')+(cap?`<button type="button" data-off="c" aria-label="نحّي ${mil(cap)}">${mil(cap)}${X}</button>`:'');
- $('fk').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>{const m=many(k,cap);return `<button type="button" data-k="${k}" aria-pressed="${k===kind}"${m||k===kind?'':' disabled'}>${k||'الكل'}<small>${m?say(m):'ما كاينش'}</small></button>`}).join('');
- $('fc').innerHTML=caps.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cap}"${many(kind,c)||c===cap?'':' disabled'}>${c?mil(c):'الكل'}<small>${c?`<bdi dir="ltr">${da(c)}</bdi> دج`:'بلا حد'}</small></button>`).join('');
- $('fgo').textContent=n?'شوف '+say(n):'ما كاين والو';$('fclr').hidden=!kind&&!cap;
+ $('cnt').textContent=say(n)+(fr?' en magasin':' في المحل');
+ $('on').innerHTML=(kind?`<button type="button" data-off="k" aria-label="${fr?'Retirer':'نحّي'} ${kind}">${kind}${X}</button>`:'')+(cap?`<button type="button" data-off="c" aria-label="${fr?'Retirer':'نحّي'} ${mil(cap)}">${mil(cap)}${X}</button>`:'');
+ $('fk').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>{const m=many(k,cap);return `<button type="button" data-k="${k}" aria-pressed="${k===kind}"${m||k===kind?'':' disabled'}>${k||t('الكل')}<small>${m?say(m):t('ما كاينش')}</small></button>`}).join('');
+ $('fc').innerHTML=caps.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cap}"${many(kind,c)||c===cap?'':' disabled'}>${c?mil(c):t('الكل')}<small>${c?`<bdi dir="ltr">${da(c)}</bdi> ${t('دج')}`:t('بلا حد')}</small></button>`).join('');
+ $('fgo').textContent=n?(fr?'Voir ':'شوف ')+say(n):t('ما كاين والو');$('fclr').hidden=!kind&&!cap;
  $('list').innerHTML=phones.map((p,i)=>hit(p,kind,cap)?`<article>
 <img src="img/${p.i}.jpg" alt="" width="300" height="300"><h3><bdi dir="ltr">${esc(p.n)}</bdi></h3>
-<p class="spec">${[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&'باتري '+esc(p.b),p.l&&esc(p.l),p.x&&esc(p.x)].filter(Boolean).join(' · ')}</p>
-<p class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.500 5 5L20 6.500"/></svg>متوفر${p.c?` · ${p.c===2?"زوج":p.c} حبات`:''}</p>
+<p class="spec">${[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&bat(p),p.l&&esc(tr(p.l)),p.x&&esc(tr(p.x))].filter(Boolean).join(' · ')}</p>
+<p class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.500 5 5L20 6.500"/></svg>${t('متوفر')}${p.c?' · '+qty(p.c):''}</p>
 ${price(p)}
-<button type="button" class="btn" data-i="${i}" aria-haspopup="dialog" aria-label="شوف التفاصيل: ${esc(p.n)}">شوف التفاصيل</button></article>`:'').join('')
- ||'<div class="none"><p><b>ما كاينش درك.</b> اطلبو ونعيطولك كي يدخل.</p><a class="btn" href="#ask">اطلب الموديل</a></div>';
+<button type="button" class="btn" data-i="${i}" aria-haspopup="dialog" aria-label="${t('شوف التفاصيل')}: ${esc(p.n)}">${t('شوف التفاصيل')}</button></article>`:'').join('')
+ ||`<div class="none"><p><b>${t('ما كاينش درك.')}</b> ${t('اطلبو ونعيطولك كي يدخل.')}</p><a class="btn" href="#ask">${t('اطلب الموديل')}</a></div>`;
 };
 const open=p=>{
- const all=[[/\//.test(p.s)?'الرام / التخزين':'التخزين',p.s&&`[${p.s}]`],['الباتري',p.b],['اللون',p.l],['الحالة',p.x],['متوفر',p.c&&(p.c===2?'زوج':p.c)+' حبات']].filter(r=>r[1]);
+ const all=[[/\//.test(p.s)?'الرام / التخزين':'التخزين',p.s&&`[${p.s}]`],['الباتري',tr(p.b)],['اللون',tr(p.l)],['الحالة',tr(p.x)],['متوفر',p.c&&qty(p.c)]].filter(r=>r[1]);
  $('boxin').innerHTML=`<img src="img/${p.i}.jpg" alt="${esc(p.n)}" width="300" height="300"><div><h2 id="boxn"><bdi dir="ltr">${esc(p.n)}</bdi></h2>${price(p)}
-<dl>${all.map(([a,b])=>`<div><dt>${a}</dt><dd>${ltr(b)}</dd></div>`).join('')}</dl></div>
-<div class="foot"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(`السلام، حاب نسقسي على ${[p.n,p.s,p.l,p.b&&'باتري '+p.b].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:'، شحال السومة'}. مازال كاين؟`))}">اطلب في واتساب</a><a class="old" href="#swap" data-w="${phones.indexOf(p)}">عندك تيليفون قديم؟ بدّلو</a></div>`;
+<dl>${all.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${ltr(b)}</dd></div>`).join('')}</dl></div>
+<div class="foot"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(fr?`Bonjour, je voudrais des informations sur : ${[p.n,p.s,tr(p.l),p.b&&'batterie '+tr(p.b)].filter(Boolean).join(' ')}${p.p?` à ${da(p.p)} DA. Est-il toujours disponible ?`:'. Est-il toujours disponible, et à quel prix ?'}`:`السلام، حاب نسقسي على ${[p.n,p.s,p.l,p.b&&'باتري '+p.b].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:'، شحال السومة'}. مازال كاين؟`))}">${t('اطلب في واتساب')}</a><a class="old" href="#swap" data-w="${phones.indexOf(p)}">${t('عندك تيليفون قديم؟ بدّلو')}</a></div>`;
  $('box').showModal();$('box').scrollTop=0;
 };
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(phones[b.dataset.i])};
 $('box').onclick=e=>{const w=e.target.closest('[data-w]');if(w){want=+w.dataset.w;swap()}
  if(w||e.target===$('box')||e.target.closest('#shut'))$('box').close()};
-const states=['نظيف','فيه خدوش','فيه عيب'];
+const states=['نظيف','فيه خدوش خفيفة'];
 let want=-1,state=0,brand='';
-const sub=p=>[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&'باتري '+esc(p.b),p.l&&esc(p.l)].filter(Boolean).join(' · ');
+const sub=p=>[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&bat(p),p.l&&esc(tr(p.l))].filter(Boolean).join(' · ');
 const swap=()=>{
  const m=$('mine').value.trim(),b=+$('batt').value.replace(/\D/g,''),p=phones[want],go='<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>';
- $('cond').innerHTML=states.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===state}">${s}</button>`).join('');
- $('want').innerHTML=p?`<img src="img/${p.i}.jpg" alt="" width="52" height="52"><span><b><bdi dir="ltr">${esc(p.n)}</bdi></b><small>${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> دج · `:''}${p.l?esc(p.l):''}</small></span>${go}`
-  :`<svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg><span>اختار من تيليفونات المحل</span>${go}`;
- $('swsend').href=wa(`السلام، حاب نبدّل ${m||'تيليفوني'}${b&&b<=100?`، الباتري ${b}%`:''}، الحالة: ${states[state]}. ${p?`ونحب ندّي ${[p.n,p.s,p.l].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:''}. شحال نزيد؟`:'شحال يسوى؟'}`);
+ $('cond').innerHTML=states.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===state}">${t(s)}</button>`).join('');
+ $('want').innerHTML=p?`<img src="img/${p.i}.jpg" alt="" width="52" height="52"><span><b><bdi dir="ltr">${esc(p.n)}</bdi></b><small>${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> ${t('دج')}`:''}${p.p&&p.l?' · ':''}${p.l?esc(tr(p.l)):''}</small></span>${go}`
+  :`<svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg><span>${t('اختار من تيليفونات المحل')}</span>${go}`;
+ $('swsend').href=wa(fr
+  ?`Bonjour, je voudrais échanger mon ${m||'téléphone'} (${state?'rayures légères':'propre'}, jamais réparé)${b&&b<=100?`, batterie ${b}%`:''}${p?`, contre ${[p.n,p.s,tr(p.l)].filter(Boolean).join(' ')}${p.p?` à ${da(p.p)} DA`:''}. Combien dois-je ajouter ?`:'. Vous le reprenez à combien ?'}`
+  :`السلام، حاب نبدّل ${m||'تيليفوني'}، ${states[state]}، ماشي معاود${b&&b<=100?`، الباتري ${b}%`:''}. ${p?`ونحب ندّي ${[p.n,p.s,p.l].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:''}. شحال نزيد؟`:'شحال يسوى؟'}`);
 };
 const rows=()=>{
- $('pk').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===brand}">${k||'الكل'}</button>`).join('');
- $('pl').innerHTML=phones.map((p,i)=>!brand||p.k===brand?`<button type="button" class="row" data-r="${i}" aria-pressed="${i===want}"><img src="img/${p.i}.jpg" alt="" width="52" height="52"><span><b><bdi dir="ltr">${esc(p.n)}</bdi></b><small>${sub(p)}</small></span><i>${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>دج</small>`:'اسأل'}</i></button>`:'').join('');
+ $('pk').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===brand}">${k||t('الكل')}</button>`).join('');
+ $('pl').innerHTML=phones.map((p,i)=>!brand||p.k===brand?`<button type="button" class="row" data-r="${i}" aria-pressed="${i===want}"><img src="img/${p.i}.jpg" alt="" width="52" height="52"><span><b><bdi dir="ltr">${esc(p.n)}</bdi></b><small>${sub(p)}</small></span><i>${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>${t('دج')}</small>`:t('اسأل')}</i></button>`:'').join('');
 };
 $('cond').onclick=e=>{const b=e.target.closest('button');if(!b)return;state=+b.dataset.s;swap();$('cond').children[state].focus({preventScroll:true})};
 $('want').onclick=()=>{brand='';rows();$('pick').showModal();$('pick').scrollTop=0};
@@ -314,7 +348,7 @@ $('pick').onclick=e=>{
 };
 const link=()=>{
  const m=$('model').value.trim(),b=$('budget').value.replace(/\D/g,'');
- $('send').href=wa(`السلام، نحوس على ${m||'تيليفون'}${b?`، والميزانية ${da(b)} دج`:''}. كي يدخل عيطلي.`);
+ $('send').href=wa(fr?`Bonjour, je cherche ${m||'un téléphone'}${b?`, budget ${da(b)} DA`:''}. Appelez-moi quand il arrive.`:`السلام، نحوس على ${m||'تيليفون'}${b?`، والميزانية ${da(b)} دج`:''}. كي يدخل عيطلي.`);
 };
 $('fopen').onclick=()=>{$('flt').showModal();$('flt').scrollTop=0};
 $('flt').onclick=e=>{
@@ -329,7 +363,20 @@ $('f').oninput=link;
 $('sw').oninput=swap;
 $('sw').onsubmit=e=>{e.preventDefault();$('swsend').click()};
 $('f').onsubmit=e=>{e.preventDefault();$('send').click()};
-show();link();swap();
+// زر اللغة: يترجم كل نص ثابت في الصفحة ويعاود يرسم الباقي
+const AR=/[\u0600-\u06ff]/,fixed=[];
+for(let w=document.createTreeWalker(document.querySelector('header').parentNode,4),n;n=w.nextNode();)if(AR.test(n.data)&&n.parentNode.tagName!=='SCRIPT')fixed.push([n,'data',n.data]);
+for(const e of document.querySelectorAll('[placeholder],[aria-label],[alt]'))for(const a of ['placeholder','ariaLabel','alt'])if(AR.test(e[a]||''))fixed.push([e,a,e[a]]);
+const title=document.title;
+const talk=()=>{
+ const h=document.documentElement;h.lang=fr?'fr':'ar-DZ';h.dir=fr?'ltr':'rtl';document.title=t(title);
+ for(const [n,k,s] of fixed)n[k]=t(s);
+ $('lg').textContent=fr?'العربية':'Français';$('lg').lang=fr?'ar':'fr';
+ show();link();swap();
+};
+try{fr=localStorage.getItem('lang')==='fr'}catch{}
+$('lg').onclick=()=>{fr=!fr;try{localStorage.setItem('lang',fr?'fr':'ar')}catch{}talk()};
+talk();
 const views=['shop','swap','ask','where'];
 let at='',keep=0;
 const go=()=>{
