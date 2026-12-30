@@ -4,7 +4,7 @@ const WA='213655999307';
 // كل تيليفون سطر. b: الباتري، l: اللون، c: شحال من حبة، p:0 معناها "اسأل على السومة"
 const phones=[
  {n:'iPhone 17 Pro Max',k:'iPhone',s:'256 GB',v:'256 512 1024 2048',l:'برتقالي',x:'غير مستعمل',p:345000,i:'iphone-17-pro-max'},
- {n:'iPhone 15 Pro Max',k:'iPhone',s:'256 GB',b:'88%',l:'Natural Titanium',x:'مع العلبة',p:182000,i:'iphone-15-pro-max'},
+ {n:'iPhone 14 Pro Max',k:'iPhone',s:'128 GB',b:'80%',l:'بنفسجي Deep Purple',x:'مع العلبة',p:132000,i:'iphone-14-pro-max'},
  {n:'iPhone 13 Pro',k:'iPhone',s:'128 GB',b:'82%',l:'جرافيت',x:'أوروبي · مع العلبة',p:107000,i:'iphone-13-pro-graphite'},
  {n:'iPhone 13 Pro',k:'iPhone',s:'128 GB',b:'83%',l:'ذهبي',p:106000,i:'iphone-13-pro-gold'},
  {n:'iPhone 13',k:'iPhone',s:'128 GB',b:'99%',l:'أسود Midnight',p:84000,i:'iphone-13-midnight'},
@@ -90,7 +90,7 @@ const say=n=>other()?fr?n+' produit'+(n>1?'s':''):n===1?'منتوج واحد':n=
 const hit=(p,k,c)=>(!sec||type(p)===sec)&&(!k||p.k===k)&&(!c||(p.p&&p.p<=c))&&$('q').value.trim().toLowerCase().split(/\s+/).every(w=>(p.n+' '+p.s).toLowerCase().includes(w));
 const many=(k,c)=>phones.reduce((s,p)=>s+(hit(p,k,c)?p.c||1:0),0);
 const bat=p=>(fr?'Batterie ':'باتري ')+esc(tr(p.b));
-const price=p=>`<p class="price">${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>${t('دج')}</small>`:t('اسأل على السومة')}</p>`;
+const price=p=>`<p class="price${p.p?'':' ask'}">${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> <small>${t('دج')}</small>`:t('اسأل على السومة')}</p>`;
 // c: شحال كاين من حبة. بلا c معناها وحدة
 const here=p=>{const c=p.c||1;return `<p class="ok"><span><svg viewBox="0 0 24 24"><path d="m4 12.500 5 5L20 6.500"/></svg>${t('متوفر')}</span><b>${fr?c+(c>1?' pièces':' pièce'):c===1?'حبة وحدة':c===2?'زوج حبات':c<11?c+' حبات':c+' حبة'}</b></p>`};
 const ltr=s=>esc(s).replace(/\[(.+?)\]/g,'<bdi dir="ltr">$1</bdi>');
@@ -117,7 +117,7 @@ ${price(p)}
 };
 // التيليفون غير المستعمل: الزبون يختار الرام والمساحة واللون، غير من السطور اللي كاينين في القائمة فوق.
 // v: النسخ الرسمية (رام/مساحة). اللي ما عندهاش سطر تبان "غير متوفر" وما تتختارش، وكي تزيد سطرها تولي تتختار وحدها
-const cut=p=>{const a=(p.s||p).replace(/[^\d/]/g,'').split('/');return a[1]?[a[0],a[1],p.l||'']:['',a[0],p.l||'']};
+const cut=p=>{const a=(typeof p==='string'?p:p.s).replace(/[^\d/]/g,'').split('/');return a[1]?[a[0],a[1],p.l||'']:['',a[0],p.l||'']};
 const gb=g=>g>=1024?g/1024+' TB':g+' GB';
 const kin=p=>p.x==='غير مستعمل'?phones.filter(o=>o.n===p.n&&o.x===p.x):[];
 let cur=null;

@@ -138,11 +138,11 @@ h3{font-size:16px;line-height:1.35;font-weight:600}
 .ok b{padding:2px 9px;border:1px solid #e6d3b1;border-radius:8px;background:#fbf5ea;color:var(--gold2);font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap}.box .ok{font-size:15px;margin-top:6px}.box .ok b{font-size:14px}
 .ok svg{width:17px;color:var(--gold2);stroke-width:2.4}
 .price{color:var(--gold2);font-weight:700;font-size:20px;margin-block:auto 0;padding-top:8px;white-space:nowrap}
-.price small{font-size:14px;font-weight:500}
+.price small{font-size:14px;font-weight:500}.price.ask{font-size:16px;white-space:normal;padding-inline-end:26px}
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:10px;background:var(--gold);color:var(--black);font-weight:600;text-decoration:none;padding:6px 14px}
 button.btn{border:0;font:600 16px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
 article .btn{margin-top:10px;padding-inline:6px}
-@media(max-width:350px){.price{font-size:16px}.price small{font-size:12px}article .hr{width:24px;inset-inline-end:12px}article .hr svg{width:20px}article .btn{font-size:14px;padding-inline:2px}}
+@media(max-width:350px){.price{font-size:16px}.price.ask{font-size:15px}.price small{font-size:12px}article .hr{width:24px;inset-inline-end:12px}article .hr svg{width:20px}article .btn{font-size:14px;padding-inline:2px}}
 article .btn::after{content:"";position:absolute;inset:0;border-radius:14px}
 article .btn:focus-visible{outline:0}article .btn:focus-visible::after{outline:3px solid var(--gold2);outline-offset:2px}
 dialog{border:0;padding:0;margin:auto;width:min(860px,100% - 32px);max-height:min(700px,100dvh - 32px);border-radius:18px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
@@ -156,7 +156,7 @@ dialog::backdrop{background:#100f0db3}
 .box{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);column-gap:36px;padding:28px 28px 0}
 .box img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;position:sticky;top:28px}
 .box h2{font-size:26px;padding-inline-end:48px}
-.box .price{font-size:26px;margin:0;padding-top:4px}.box .price small{font-size:16px}
+.box .price{font-size:26px;margin:0;padding-top:4px}.box .price.ask{font-size:21px}.box .price small{font-size:16px}
 .box dl{gap:0}
 .box dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding-block:10px;border-top:1px solid var(--line)}
 .box dt{font-size:15px}
