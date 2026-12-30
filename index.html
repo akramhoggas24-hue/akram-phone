@@ -45,9 +45,9 @@ header{background:var(--black);color:#fff;position:sticky;top:0;z-index:5}
 a.mr{border-bottom:1px solid var(--line)}
 .mr svg{flex:none;width:26px;color:var(--gold2)}
 .mr span{flex:1}.mr small{font-size:14px;font-weight:400;color:var(--soft)}
-.me{flex:none;width:60px;border:0;border-inline-start:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}.me svg{width:20px;transition:transform .18s}
-[dir=ltr] .me svg{transform:scaleX(-1)}.me[aria-expanded=true] svg{transform:rotate(-90deg)}
-.me[aria-expanded=true]{background:var(--gold)}
+.me{flex:none;align-self:stretch;width:60px;margin-block:-6px;margin-inline-end:-18px;border-inline-start:1px solid var(--line);display:grid;place-items:center}.mr .me svg{color:var(--ink)}.me svg{width:20px;transition:transform .18s}
+[dir=ltr] .me svg{transform:scaleX(-1)}[aria-expanded=true] .me svg{transform:rotate(-90deg)}
+[aria-expanded=true] .me{background:var(--gold)}
 .ms .mr{width:100%;min-height:54px;border-bottom:1px solid var(--line);background:#faf9f7}
 .ms .mr small{padding:2px 9px;border-radius:8px;background:var(--black);color:#fff;font-weight:600}
 svg.lo{fill:currentColor;stroke:none;color:var(--ink)}.lt{flex:none;width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 15px/1 "IBM Plex Sans Arabic",Tahoma,sans-serif}
@@ -101,6 +101,7 @@ article .btn{margin-top:10px;padding-inline:6px}
 article .btn::after{content:"";position:absolute;inset:0;border-radius:14px}
 article .btn:focus-visible{outline:0}article .btn:focus-visible::after{outline:3px solid var(--gold2);outline-offset:2px}
 dialog{border:0;padding:0;margin:auto;width:min(860px,100% - 32px);max-height:min(700px,100dvh - 32px);border-radius:18px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog:focus{outline:0}
 dialog::backdrop{background:#100f0db3}
 .box{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);column-gap:36px;padding:28px 28px 0}
 .box img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;position:sticky;top:28px}
@@ -246,7 +247,7 @@ html:has(dialog[open]){overflow:hidden}
 </main>
 
 
-<dialog id="menu" aria-label="القائمة">
+<dialog id="menu" aria-label="القائمة" tabindex="-1">
   <button type="button" class="mx" data-x><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg><span>سكّر</span></button>
   <div class="mt"><button type="button" data-tab="cats" aria-pressed="true">الأقسام</button><button type="button" data-tab="links" aria-pressed="false">القائمة</button></div>
   <div id="cats"></div>
@@ -454,15 +455,15 @@ for(const e of document.querySelectorAll('[placeholder],[aria-label],[alt]'))for
 const title=document.title;
 let wide='';
 const cats=()=>{
- $('cats').innerHTML=SECS.map(o=>{const n=stock(o.s),on=o.s===wide;return `<div class="mg"><button type="button" class="mr" data-s="${o.s}" data-k=""><svg viewBox="0 0 24 24">${o.i}</svg><span>${t(o.t)}</span></button><button type="button" class="me" data-e="${o.s}" aria-expanded="${on}" aria-label="${t(o.t)}"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>`
- +(on?`<div class="ms">${Object.keys(o.l).sort((x,y)=>stock(o.s,y)-stock(o.s,x)).map(k=>`<button type="button" class="mr" data-s="${o.s}" data-k="${k}">${mark(o.s,k)}<span>${t(k)}</span>${stock(o.s,k)?`<small>${stock(o.s,k)}</small>`:''}</button>`).join('')}</div>`:'')}).join('');
+ $('cats').innerHTML=SECS.map(o=>{const n=stock(o.s),on=o.s===wide;return `<div class="mg"><button type="button" class="mr" data-s="${o.s}" data-e="${o.s}" aria-expanded="${on}"><svg viewBox="0 0 24 24">${o.i}</svg><span>${t(o.t)}</span><i class="me"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></i></button></div>`
+ +(on?`<div class="ms">${n?`<button type="button" class="mr" data-s="${o.s}" data-k=""><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>${t('الكل')}</span><small>${n}</small></button>`:''}${Object.keys(o.l).sort((x,y)=>stock(o.s,y)-stock(o.s,x)).map(k=>`<button type="button" class="mr" data-s="${o.s}" data-k="${k}">${mark(o.s,k)}<span>${t(k)}</span>${stock(o.s,k)?`<small>${stock(o.s,k)}</small>`:''}</button>`).join('')}</div>`:'')}).join('');
 };
 const tab=v=>{for(const b of document.querySelectorAll('.mt button')){const y=b.dataset.tab===v;b.setAttribute('aria-pressed',y);$(b.dataset.tab).hidden=!y}};
-$('mopen').onclick=()=>{wide=sec||'phone';cats();tab('cats');$('menu').showModal();$('menu').scrollTop=0};
+$('mopen').onclick=()=>{wide='';cats();tab('cats');$('menu').showModal();$('menu').focus();$('menu').scrollTop=0};
 $('menu').onclick=e=>{
- const q=s=>e.target.closest(s),b=q('[data-tab]'),x=q('.me'),r=q('button.mr'),a=q('a.mr');
+ const q=s=>e.target.closest(s),b=q('[data-tab]'),r=q('button.mr'),a=q('a.mr');
  if(b)return tab(b.dataset.tab);
- const e1=x?x.dataset.e:r&&!r.dataset.k&&!stock(r.dataset.s)&&r.dataset.s;
+ const e1=r&&r.dataset.e;
  if(e1){wide=wide===e1?'':e1;cats();$('cats').querySelector(`[data-e="${e1}"]`).focus({preventScroll:true});return}
  if(r){sec=r.dataset.s;kind=r.dataset.k;cap=0;$('q').value='';show();$('menu').close();if(at!=='shop'){history.pushState(null,'','#shop');go()}$('shop').scrollIntoView();return}
  if(a){$('menu').close();if(a.hash&&a.hash==='#'+at){e.preventDefault();scrollTo(0,0)}return}
