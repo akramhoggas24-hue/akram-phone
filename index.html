@@ -65,6 +65,7 @@ svg.lo{fill:currentColor;stroke:none;color:var(--ink)}.lt{flex:none;width:26px;h
 .say{grid-row:2}.say p{color:var(--gold);font-weight:500;font-size:clamp(17px,2vw,21px)}
 .ban h1{font-size:clamp(29px,4.6vw,56px);line-height:1.2;font-weight:700;margin-top:4px;text-wrap:balance}
 .ban img{grid-column:2;grid-row:1/-1;width:100%;height:auto;display:block;align-self:center}
+.say .vow{display:flex;align-items:center;gap:12px;margin-top:12px;color:#fff;font-weight:600}.vow::before,.vow::after{content:"";width:34px;height:2px;border-radius:2px;background:var(--gold)}.vow::before{display:none}
 #see{grid-row:3;justify-self:start;margin-top:24px;padding-inline:36px;min-height:52px}
 #see:focus-visible{outline-color:#fff}
 .asking .ban{display:none}
@@ -161,7 +162,7 @@ header nav a:focus-visible{outline-color:var(--gold)}
 .call{display:none}
 .ban,[dir=ltr] .ban{background:radial-gradient(85% 55% at 50% 64%,#5a4424 0,#2a2115 50%,transparent 100%) var(--black)}
 .ban .in{display:block;padding-block:20px 22px;text-align:center}
-.ban img{max-width:430px;margin:14px auto 2px}#see{width:100%;margin-top:0}
+.say .vow{justify-content:center;margin-top:8px}.vow::before{display:block}.ban img{max-width:430px;margin:14px auto 2px}#see{width:100%;margin-top:0}
 .tools{padding-block:14px 12px}.fl{padding:20px 16px 16px}.ph{padding:20px 16px 12px}.row{padding-inline:16px}
 #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{padding:12px}.price{font-size:19px}
 body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
@@ -197,7 +198,7 @@ html:has(dialog[open]){overflow:hidden}
 
 <main>
 <section class="ban" data-v="shop"><div class="in">
-  <div class="say"><p>مرحبا بيك في أكرم فون</p><h1>ضمان 6 أشهر على كل الأجهزة</h1></div>
+  <div class="say"><p>مرحبا بيك في أكرم فون</p><h1>ضمان 6 أشهر على كل الأجهزة</h1><p class="vow">ثقتكم هي رأس مالنا</p></div>
   <img src="img/hero.webp?2" alt="لابتوب وآيباد وساعة وتيليفونات" width="1163" height="595" fetchpriority="high">
   <button type="button" class="btn" id="see">شوف التيليفونات</button>
 </div></section>
@@ -292,11 +293,11 @@ const phones=[
  {n:'iPhone 12',k:'iPhone',s:'128 GB',b:'91%',l:'أسود',x:'أوروبي',p:64000,i:'iphone-12'},
  {n:'iPhone 11',k:'iPhone',s:'64 GB',b:'84% و83%',c:2,l:'أسود',p:49000,i:'iphone-11'},
  {n:'iPhone XR',k:'iPhone',s:'64 GB',b:'77%',l:'أزرق',x:'أوروبي',p:35000,i:'iphone-xr'},
- {n:'Samsung Galaxy S23 Ultra',k:'Samsung',s:'12 / 512 GB',c:2,l:'أسود',p:134000,i:'samsung-s23-ultra-black'},
- {n:'Samsung Galaxy A17 5G',k:'Samsung',s:'4 / 128 GB',p:49000,i:'samsung-a17-5g'},
- {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',c:2,l:'أزرق',p:44000,i:'samsung-a17-blue'},
- {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',l:'رمادي',p:44000,i:'samsung-a17-grey'},
- {n:'Samsung Galaxy M07',k:'Samsung',s:'4 / 64 GB',l:'أسود',p:33000,i:'samsung-m07'},
+ {n:'Samsung Galaxy S23 Ultra',k:'Samsung',s:'12 / 512 GB',c:2,l:'أسود',x:'مستعمل',p:134000,i:'samsung-s23-ultra-black'},
+ {n:'Samsung Galaxy A17 5G',k:'Samsung',s:'4 / 128 GB',x:'غير مستعمل',p:49000,i:'samsung-a17-5g'},
+ {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',c:2,l:'أزرق',x:'غير مستعمل',p:44000,i:'samsung-a17-blue'},
+ {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',l:'رمادي',x:'غير مستعمل',p:44000,i:'samsung-a17-grey'},
+ {n:'Samsung Galaxy M07',k:'Samsung',s:'4 / 64 GB',l:'أسود',x:'غير مستعمل',p:33000,i:'samsung-m07'},
  {n:'Honor Magic 6 Pro',k:'Honor',s:'16 / 512 GB',l:'أبيض',p:102000,i:'honor-magic6-pro'},
  {n:'OnePlus Ace 2 Pro',k:'OnePlus',s:'16 / 512 GB',l:'أسود',x:'نسخة صينية',p:67000,i:'oneplus-ace-2-pro'},
  {n:'OnePlus 11R',k:'OnePlus',s:'16 / 512 GB',l:'أسود',p:62500,i:'oneplus-11r'},
@@ -308,7 +309,7 @@ const phones=[
 const FR={
 'الأقسام':'Catégories','شوف كل التيليفونات':'Voir tous les téléphones','تيليفونات':'Téléphones','تيليفون':'Téléphone','ساعات':'Montres connectées','ساعة':'Montre','طابلات':'Tablettes','بيسي بورتابل':'PC portables','بيسي':'PC portable','اكسسوارات':'Accessoires','شارجورات':'Chargeurs','كابلات':'Câbles','سماعات':'Écouteurs','بوشات':'Coques','حماية الشاشة':'Protège-écrans','باور بانك':'Power banks','ما كاينش في الموقع درك. اسألنا عليه في واتساب.':"Pas sur le site pour le moment. Demandez-nous sur WhatsApp.",'اسأل في واتساب':'Demander sur WhatsApp','لوغو أكرم فون':'Logo Akram Phone','أكرم فون':'Akram Phone','خنشلة':'Khenchela','ڤيترينة أكرم فون':'Vitrine Akram Phone','القائمة':'Menu',
 'المتجر':'Boutique','بدّل':'Échange','اطلب موديل':'Demander','المحل':'Magasin','اتصل':'Appeler','اتصل 0655 99 93 07':'Appeler le 0655 99 93 07',
-'حوس على تيليفون':'Rechercher un téléphone','مرحبا بيك في أكرم فون':'Bienvenue chez Akram Phone','ضمان 6 أشهر على كل الأجهزة':'Garantie 6 mois sur tous les appareils','لابتوب وآيباد وساعة وتيليفونات':'PC portable, iPad, montre et téléphones','شوف التيليفونات':'Voir les téléphones','الضمان':'Garantie','6 أشهر':'6 mois',
+'حوس على تيليفون':'Rechercher un téléphone','مرحبا بيك في أكرم فون':'Bienvenue chez Akram Phone','ثقتكم هي رأس مالنا':'Votre confiance est notre capital','ضمان 6 أشهر على كل الأجهزة':'Garantie 6 mois sur tous les appareils','لابتوب وآيباد وساعة وتيليفونات':'PC portable, iPad, montre et téléphones','شوف التيليفونات':'Voir les téléphones','الضمان':'Garantie','6 أشهر':'6 mois',
 'تصفية':'Filtrer','الماركة':'Marque','الميزانية':'Budget','امسح التصفية':'Effacer les filtres','الكل':'Tout','بلا حد':'Sans limite','ما كاينش':'Aucun','ما كاين والو':'Aucun téléphone','سكّر':'Fermer',
 'آخر تحديث: 30 ديسمبر 2026. الصور رسمية تاع الموديل. إذا اللون ماشي مكتوب، اسألنا عليه. اطلب تصاور التيليفون في واتساب.':"Mise à jour : 30 décembre 2026. Les photos sont celles du modèle officiel. Si la couleur n'est pas indiquée, demandez-nous. Vous pouvez demander les photos du téléphone sur WhatsApp.",
 'بدّل تيليفونك':'Échangez votre téléphone',
@@ -323,7 +324,7 @@ const FR={
 'الرام / التخزين':'RAM / Stockage','التخزين':'Stockage','الباتري':'Batterie','اللون':'Couleur','الحالة':'État','عندك تيليفون قديم؟ بدّلو':'Un ancien téléphone ? Échangez-le',
 'أكرم فون خنشلة | التيليفونات المتوفرة بالسومة':'Akram Phone Khenchela | Téléphones disponibles et prix'};
 // كلمات التيليفونات (الألوان والحالة)
-const WORDS={'غير مستعمل':'Non utilisé','مع العلبة':'Avec boîte','نسخة صينية':'Version chinoise','أوروبي':'Version européenne','برتقالي':'Orange','جرافيت':'Graphite','ذهبي':'Doré','فضي':'Argent','رمادي':'Gris','أسود':'Noir','أبيض':'Blanc','أزرق':'Bleu','أخضر':'Vert','أحمر':'Rouge','وردي':'Rose','بنفسجي':'Violet','أصفر':'Jaune',' و':' et '};
+const WORDS={'غير مستعمل':'Non utilisé','مستعمل':'Occasion','مع العلبة':'Avec boîte','نسخة صينية':'Version chinoise','أوروبي':'Version européenne','برتقالي':'Orange','جرافيت':'Graphite','ذهبي':'Doré','فضي':'Argent','رمادي':'Gris','أسود':'Noir','أبيض':'Blanc','أزرق':'Bleu','أخضر':'Vert','أحمر':'Rouge','وردي':'Rose','بنفسجي':'Violet','أصفر':'Jaune',' و':' et '};
 let fr=false;
 const t=s=>fr?FR[s]??s:s;
 const tr=s=>{if(fr&&s)for(const w in WORDS)s=s.replaceAll(w,WORDS[w]);return s};
