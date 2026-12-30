@@ -42,7 +42,7 @@ const FR={
 'اختار التيليفون':'Choisir le téléphone','مازال ما اخترتش':'Pas encore choisi',
 'ما لقيتش الموديل اللي تحوس عليه؟':'Vous ne trouvez pas votre modèle ?','اكتب الموديل والميزانية. الرسالة تتحضر في واتساب، وأنت تبعثها.':"Écrivez le modèle et le budget. Le message se prépare dans WhatsApp, vous l'envoyez.",
 'الموديل':'Modèle','مثال: iPhone 14 Pro Max':'Ex. : iPhone 14 Pro Max','الميزانية بالدينار':'Budget en dinars','مثال: 130000':'Ex. : 130000','اطلب في واتساب':'Commander sur WhatsApp',
-'العنوان':'Adresse','خنشلة، قدام مستشفى علي بوسحابة، بين لابو بن حورية ولاري عين طويلة':"Khenchela, en face de l'hôpital Ali Boushaba, entre le labo Ben Houria et l'arrêt Aïn Touila",'التيليفون':'Téléphone','إنستغرام':'Instagram','اتصل بالمحل':'Appeler le magasin','وصّلني للمحل':'Itinéraire',
+'العنوان':'Adresse','ساعات العمل':'Horaires','السبت حتى الخميس':'Samedi à jeudi','الجمعة':'Vendredi','خنشلة، قدام مستشفى علي بوسحابة، بين لابو بن حورية ولاري عين طويلة':"Khenchela, en face de l'hôpital Ali Boushaba, entre le labo Ben Houria et l'arrêt Aïn Touila",'التيليفون':'Téléphone','إنستغرام':'Instagram','اتصل بالمحل':'Appeler le magasin','وصّلني للمحل':'Itinéraire',
 'دج':'DA','اسأل':'Sur demande','اسأل على السومة':'Prix sur demande','متوفر':'Disponible','شوف التفاصيل':'Voir les détails','ما كاينش درك.':'Pas disponible pour le moment.','اطلبو ونعيطولك كي يدخل.':"Faites une demande, on vous appelle dès qu'il arrive.",'اطلب الموديل':'Demander ce modèle',
 'الرام / التخزين':'RAM / Stockage','الرام':'RAM','غير متوفر':'Indisponible','التخزين':'Stockage','الباتري':'Batterie','اللون':'Couleur','الحالة':'État','عندك تيليفون قديم؟ بدّلو':'Un ancien téléphone ? Échangez-le',
 'Akram Phone خنشلة | أكرم فون، التيليفونات بالسومة':'Akram Phone Khenchela | Téléphones disponibles et prix'};
@@ -53,6 +53,9 @@ const t=s=>fr?FR[s]??s:s;
 const tr=s=>{if(fr&&s)for(const w in WORDS)s=s.replaceAll(w,WORDS[w]);return s};
 const $=i=>document.getElementById(i);
 if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https:'+location.href.slice(5));
+// الإطار الذهبي حول الأزرار للي يخدم بالكلافيي برك، ماشي باللمس
+const root=document.documentElement;
+addEventListener('pointerdown',()=>root.classList.add('tap'),true);addEventListener('keydown',()=>root.classList.remove('tap'),true);
 // آيفون قديم (قبل iOS 15.4) ما يعرفش النوافذ
 for(const d of document.querySelectorAll('dialog'))if(!d.showModal){d.classList.add('dlg');d.showModal=()=>d.setAttribute('open','');d.close=()=>d.removeAttribute('open')}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
