@@ -58,6 +58,8 @@ export class Accounts extends DurableObject{
  async signup(ip,{tel,name,pass}){
   if(this.busy(ip))return{err:'slow'};
   if(this.user(tel))return{err:'exists'};
+  // 10 حسابات جدد في 10 دقايق من نفس الخط، باش ما يعمروهاش بزبائن خاويين
+  if(this.busy(ip+'n',10))return{err:'slow'};
   const salt=random(16),hash=await mix(pass,salt);
   if(this.sql.exec('INSERT INTO users(tel,name,salt,hash,made) VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING RETURNING tel',tel,name,salt,hash,Date.now()).toArray().length===0)return{err:'exists'};
   return{...this.view(this.user(tel)),token:await this.start(tel)};
@@ -119,7 +121,7 @@ export class Accounts extends DurableObject{
   if(fav)this.sql.exec('UPDATE users SET fav=? WHERE tel=?',JSON.stringify(fav),s.tel);
   return{ok:1};
  }
- // الطلب يتقيد كي يفتح الزبون واتساب. نخليو آخر 50 لكل زبون
+ // الطلب يتقيد كي يفتح الزبون واتساب. نخليو آخر 50 لكل زبون، منهم 20 برك مازال ما تباعوش
  async order(token,{id,t,items}){
   const s=await this.who(token);
   if(!s||!this.user(s.tel))return{err:'out'};
@@ -127,6 +129,7 @@ export class Accounts extends DurableObject{
   const now=Date.now();
   this.sql.exec('INSERT INTO orders(tel,id,made,items) VALUES(?,?,?,?) ON CONFLICT DO NOTHING',s.tel,id,t>now-KEEP&&t<now?t:now,JSON.stringify(items));
   this.sql.exec('DELETE FROM orders WHERE tel=? AND id NOT IN (SELECT id FROM orders WHERE tel=? ORDER BY sold DESC,made DESC LIMIT 50)',s.tel,s.tel);
+  this.sql.exec('DELETE FROM orders WHERE tel=? AND sold=0 AND id NOT IN (SELECT id FROM orders WHERE tel=? AND sold=0 ORDER BY made DESC LIMIT 20)',s.tel,s.tel);
   return{ok:1};
  }
  async drop(token,id){
@@ -140,9 +143,10 @@ export class Accounts extends DurableObject{
  async remove(token){
   const s=await this.who(token);
   if(!s)return{err:'out'};
-  this.ctx.storage.transactionSync(()=>{for(const n of['sessions','orders','users'])this.sql.exec(`DELETE FROM ${n} WHERE tel=?`,s.tel)});
+  this.wipe(s.tel);
   return{ok:1};
  }
+ wipe(tel){this.ctx.storage.transactionSync(()=>{for(const n of['sessions','orders','users'])this.sql.exec(`DELETE FROM ${n} WHERE tel=?`,tel)})}
  // صاحب المحل: يشوف الزبائن، ويخرّج كود للي نسى كلمة السر
  async claim(ip,key){
   if(this.busy(ip+'o',10))return{err:'slow'};
@@ -158,6 +162,21 @@ export class Accounts extends DurableObject{
   const s=await this.who(token);
   if(s?.tel!==BOSS)return{err:'out'};
   this.sql.exec('UPDATE orders SET sold=? WHERE tel=? AND id=?',sold?1:0,tel,id);
+  return{ok:1};
+ }
+ // يمسح طلب خاوي (اللي تباع ما يتمسحش)، ولا زبون خاوي بكامل طلباتو
+ async clear(token,{tel,id}){
+  const s=await this.who(token);
+  if(s?.tel!==BOSS)return{err:'out'};
+  this.sql.exec('DELETE FROM orders WHERE tel=? AND id=? AND sold=0',tel,id);
+  return{ok:1};
+ }
+ async expel(token,tel){
+  const s=await this.who(token);
+  if(s?.tel!==BOSS)return{err:'out'};
+  // اللي شرا يبقى، باش ما تضيعش المبيعات بالغلطة
+  if(this.sql.exec('SELECT 1 FROM orders WHERE tel=? AND sold=1 LIMIT 1',tel).toArray().length)return{err:'sold'};
+  this.wipe(tel);
   return{ok:1};
  }
  async code(token,tel){
@@ -189,8 +208,18 @@ const line=ip=>{
  return[...x,...Array(b===undefined?0:Math.max(0,8-x.length-y.length)).fill('0'),...y].slice(0,4).map(v=>parseInt(v,16)).join(':');
 };
 
+// أكثر من 240 طلب في الدقيقة من نفس الخط: يتوقف هنا، قبل ما يوصل للقاعدة
+let minute=0,seen=new Map();
+const rush=ip=>{
+ const m=Math.floor(Date.now()/MIN),n=m===minute?(seen.get(ip)||0)+1:1;
+ if(m!==minute){minute=m;seen=new Map()}
+ seen.set(ip,n);return n>240;
+};
+
 const api=async(request,env,path)=>{
- const db=env.ACCOUNTS.get(env.ACCOUNTS.idFromName('shop'),{locationHint:'weur'}),ip=line(request.headers.get('cf-connecting-ip')||'-');
+ const ip=line(request.headers.get('cf-connecting-ip')||'-');
+ if(rush(ip))return reply({err:'slow'},429);
+ const db=env.ACCOUNTS.get(env.ACCOUNTS.idFromName('shop'),{locationHint:'weur'});
  const mine=cookie(request,'__Host-s'),own=cookie(request,'__Host-o');
  const send=(r,n='s',flag='in')=>{const{token,...d}=r;return reply(d,200,token?give(n,flag,token):r.err==='out'?give(n,flag):[])};
  if(request.method==='GET'){
@@ -219,6 +248,8 @@ const api=async(request,env,path)=>{
  if(path==='owner')return send(await db.claim(ip,text(d.key,80)),'o','own');
  if(path==='ownerout'){await db.logout(own);return reply({ok:1},200,give('o','own'))}
  if(path==='mark')return TEL.test(tel)&&ID.test(id)?send(await db.mark(own,{tel,id,sold:d.sold}),'o','own'):reply({err:'bad'},400);
+ if(path==='clear')return TEL.test(tel)&&ID.test(id)?send(await db.clear(own,{tel,id}),'o','own'):reply({err:'bad'},400);
+ if(path==='expel')return TEL.test(tel)?send(await db.expel(own,tel),'o','own'):reply({err:'bad'},400);
  if(path==='code')return TEL.test(tel)?send(await db.code(own,tel),'o','own'):reply({err:'bad'},400);
  return reply({err:'path'},404);
 };
