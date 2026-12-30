@@ -110,6 +110,11 @@ dialog::backdrop{background:#100f0db3}
 .box dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding-block:10px;border-top:1px solid var(--line)}
 .box dt{font-size:15px}
 .box dl{margin-bottom:18px}
+.nb{font-size:15px;color:var(--soft);padding-top:4px}
+.opt{padding-block:12px 0}.opt b{display:block;font-size:15px;font-weight:500;color:var(--soft);margin-bottom:8px}.opt>div{display:flex;flex-wrap:wrap;gap:8px}.opt+dl{margin-top:14px}
+.opt button{min-height:46px;min-width:76px;padding:4px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 16px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.opt small{display:block;font-size:12px;font-weight:400;color:var(--soft)}
+.opt button[aria-pressed=true]{border-color:var(--gold2);background:#fbf5ea;box-shadow:inset 0 0 0 1px var(--gold2)}
 .foot{position:sticky;bottom:0;grid-column:1/-1;background:#fff;margin-inline:-28px;padding:12px 28px 16px;border-top:1px solid var(--line)}
 .x{position:sticky;top:12px;z-index:1;height:0;display:flex;padding-inline:12px;justify-content:flex-end}
 .x button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -281,7 +286,7 @@ html:has(dialog[open]){overflow:hidden}
 const WA='213655999307';
 // كل تيليفون سطر. b: الباتري، l: اللون، c: شحال من حبة، p:0 معناها "اسأل على السومة"
 const phones=[
- {n:'iPhone 17 Pro Max',k:'iPhone',s:'256 GB',l:'برتقالي',x:'غير مستعمل',p:345000,i:'iphone-17-pro-max'},
+ {n:'iPhone 17 Pro Max',k:'iPhone',s:'256 GB',v:'256 512 1024 2048',l:'برتقالي',x:'غير مستعمل',p:345000,i:'iphone-17-pro-max'},
  {n:'iPhone 15 Pro Max',k:'iPhone',s:'256 GB',b:'88%',l:'Natural Titanium',x:'مع العلبة',p:182000,i:'iphone-15-pro-max'},
  {n:'iPhone 13 Pro',k:'iPhone',s:'128 GB',b:'82%',l:'جرافيت',x:'أوروبي · مع العلبة',p:107000,i:'iphone-13-pro-graphite'},
  {n:'iPhone 13 Pro',k:'iPhone',s:'128 GB',b:'83%',l:'ذهبي',p:106000,i:'iphone-13-pro-gold'},
@@ -294,9 +299,9 @@ const phones=[
  {n:'iPhone 11',k:'iPhone',s:'64 GB',b:'84% و83%',c:2,l:'أسود',p:49000,i:'iphone-11'},
  {n:'iPhone XR',k:'iPhone',s:'64 GB',b:'77%',l:'أزرق',x:'أوروبي',p:35000,i:'iphone-xr'},
  {n:'Samsung Galaxy S23 Ultra',k:'Samsung',s:'12 / 512 GB',c:2,l:'أسود',x:'مستعمل',p:134000,i:'samsung-s23-ultra-black'},
- {n:'Samsung Galaxy A17 5G',k:'Samsung',s:'4 / 128 GB',l:'رمادي',x:'غير مستعمل',p:49000,i:'samsung-a17-5g'},
- {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',c:2,l:'أزرق',x:'غير مستعمل',p:44000,i:'samsung-a17-blue'},
- {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',l:'رمادي',x:'غير مستعمل',p:44000,i:'samsung-a17-grey'},
+ {n:'Samsung Galaxy A17 5G',k:'Samsung',s:'4 / 128 GB',v:'4/128 6/128 8/128 4/256 8/256',l:'رمادي',x:'غير مستعمل',p:49000,i:'samsung-a17-5g'},
+ {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',v:'4/128 6/128 8/128 4/256 8/256',c:2,l:'أزرق',x:'غير مستعمل',p:44000,i:'samsung-a17-blue'},
+ {n:'Samsung Galaxy A17',k:'Samsung',s:'4 / 128 GB',v:'4/128 6/128 8/128 4/256 8/256',l:'رمادي',x:'غير مستعمل',p:44000,i:'samsung-a17-grey'},
  {n:'Samsung Galaxy M07',k:'Samsung',s:'4 / 64 GB',l:'أسود',x:'غير مستعمل',p:33000,i:'samsung-m07'},
  {n:'Honor Magic 6 Pro',k:'Honor',s:'16 / 512 GB',l:'أبيض',p:102000,i:'honor-magic6-pro'},
  {n:'OnePlus Ace 2 Pro',k:'OnePlus',s:'16 / 512 GB',l:'رمادي',x:'نسخة صينية',p:67000,i:'oneplus-ace-2-pro'},
@@ -321,7 +326,7 @@ const FR={
 'الموديل':'Modèle','مثال: iPhone 14 Pro Max':'Ex. : iPhone 14 Pro Max','الميزانية بالدينار':'Budget en dinars','مثال: 130000':'Ex. : 130000','اطلب في واتساب':'Commander sur WhatsApp',
 'العنوان':'Adresse','خنشلة، قدام مستشفى علي بوسحابة، بين لابو بن حورية ولاري عين طويلة':"Khenchela, en face de l'hôpital Ali Boushaba, entre le labo Ben Houria et l'arrêt Aïn Touila",'التيليفون':'Téléphone','إنستغرام':'Instagram','اتصل بالمحل':'Appeler le magasin','وصّلني للمحل':'Itinéraire',
 'دج':'DA','اسأل':'Sur demande','اسأل على السومة':'Prix sur demande','متوفر':'Disponible','شوف التفاصيل':'Voir les détails','ما كاينش درك.':'Pas disponible pour le moment.','اطلبو ونعيطولك كي يدخل.':"Faites une demande, on vous appelle dès qu'il arrive.",'اطلب الموديل':'Demander ce modèle',
-'الرام / التخزين':'RAM / Stockage','التخزين':'Stockage','الباتري':'Batterie','اللون':'Couleur','الحالة':'État','عندك تيليفون قديم؟ بدّلو':'Un ancien téléphone ? Échangez-le',
+'الرام / التخزين':'RAM / Stockage','الرام':'RAM','هاد النسخة ماشي في المحل درك. اسألنا عليها في واتساب.':"Cette version n'est pas en magasin pour le moment. Demandez-nous sur WhatsApp.",'التخزين':'Stockage','الباتري':'Batterie','اللون':'Couleur','الحالة':'État','عندك تيليفون قديم؟ بدّلو':'Un ancien téléphone ? Échangez-le',
 'أكرم فون خنشلة | التيليفونات المتوفرة بالسومة':'Akram Phone Khenchela | Téléphones disponibles et prix'};
 // كلمات التيليفونات (الألوان والحالة)
 const WORDS={'غير مستعمل':'Non utilisé','مستعمل':'Occasion','مع العلبة':'Avec boîte','نسخة صينية':'Version chinoise','أوروبي':'Version européenne','برتقالي':'Orange','جرافيت':'Graphite','ذهبي':'Doré','فضي':'Argent','رمادي':'Gris','أسود':'Noir','أبيض':'Blanc','أزرق':'Bleu','أخضر':'Vert','أحمر':'Rouge','وردي':'Rose','بنفسجي':'Violet','أصفر':'Jaune',' و':' et '};
@@ -377,15 +382,31 @@ ${price(p)}
 <button type="button" class="btn" data-i="${i}" aria-haspopup="dialog" aria-label="${t('شوف التفاصيل')}: ${esc(p.n)}">${t('شوف التفاصيل')}</button></article>`:'').join('')
  ||`<div class="none"><p><b>${t('ما كاينش درك.')}</b> ${t('اطلبو ونعيطولك كي يدخل.')}</p><a class="btn" href="#ask">${t('اطلب الموديل')}</a></div>`;
 };
-const open=p=>{
- const all=[[/\//.test(p.s)?'الرام / التخزين':'التخزين',p.s&&`[${p.s}]`],['الباتري',tr(p.b)],['اللون',tr(p.l)],['الحالة',tr(p.x)],['الضمان',t('6 أشهر')],['متوفر',p.c&&qty(p.c)]].filter(r=>r[1]);
- $('boxin').innerHTML=`<img src="img/${p.i}.jpg" alt="${esc(p.n)}" width="300" height="300"><div><h2 id="boxn"><bdi dir="ltr">${esc(p.n)}</bdi></h2>${price(p)}
-<dl>${all.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${ltr(b)}</dd></div>`).join('')}</dl></div>
-<div class="foot"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(fr?`Bonjour, je voudrais des informations sur : ${[p.n,p.s,tr(p.l),p.b&&'batterie '+tr(p.b)].filter(Boolean).join(' ')}${p.p?` à ${da(p.p)} DA. Est-il toujours disponible ?`:'. Est-il toujours disponible, et à quel prix ?'}`:`السلام، حاب نسقسي على ${[p.n,p.s,p.l,p.b&&'باتري '+p.b].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:'، شحال السومة'}. مازال كاين؟`))}">${t('اطلب في واتساب')}</a><a class="old" href="#swap" data-w="${phones.indexOf(p)}">${t('عندك تيليفون قديم؟ بدّلو')}</a></div>`;
- $('box').showModal();$('box').scrollTop=0;
+// v: النسخ الرسمية (رام/مساحة) للتيليفون غير المستعمل. اللي ماشي في القائمة فوق تبان بلا سومة ويسقسي عليها
+const cut=s=>{const a=s.replace(/[^\d/]/g,'').split('/');return a[1]?a:['',a[0]]};
+const gb=g=>g>=1024?g/1024+' TB':g+' GB';
+let cur=null,opt=null;
+const fill=()=>{
+ const kin=cur.v?phones.filter(o=>o.n===cur.n&&o.v):[cur],has=(r,g,l)=>kin.find(o=>{const [a,b]=cut(o.s);return a===r&&b===g&&(!l||o.l===l)});
+ const p=cur.v?has(...opt):cur,q=p||{...cur,p:0,c:0,l:opt[2],s:(opt[0]?opt[0]+' / ':'')+gb(+opt[1])},vs=cur.v?cur.v.split(' ').map(cut):[],uni=k=>[...new Set(vs.map(v=>v[k]))].sort((a,b)=>a-b),cols=cur.v?[...new Set(kin.map(o=>o.l))]:[];
+ const chips=(name,k,list,txt,ok)=>`<div class="opt" role="group" aria-label="${t(name)}"><b>${t(name)}</b><div>${list.map(x=>`<button type="button" data-o="${k}" data-x="${esc(x)}" aria-pressed="${opt[k]===x}"><bdi>${txt(x)}</bdi>${ok(x)?'':`<small>${t('اسأل')}</small>`}</button>`).join('')}</div></div>`;
+ const pickers=cur.v?(opt[0]?chips('الرام',0,uni(0),x=>gb(+x),x=>kin.some(o=>cut(o.s)[0]===x)):'')+chips('التخزين',1,uni(1),x=>gb(+x),x=>kin.some(o=>cut(o.s)[1]===x&&cut(o.s)[0]===opt[0]))+(cols.length>1?chips('اللون',2,cols,x=>esc(tr(x)),()=>1):''):'';
+ const all=[!cur.v&&[/\//.test(q.s)?'الرام / التخزين':'التخزين',q.s&&`[${q.s}]`],['الباتري',tr(q.b)],cols.length<2&&['اللون',tr(q.l)],['الحالة',tr(q.x)],['الضمان',t('6 أشهر')],['متوفر',q.c&&qty(q.c)]].filter(r=>r&&r[1]);
+ const what=[q.n,q.s,fr?tr(q.l):q.l,q.b&&(fr?'batterie '+tr(q.b):'باتري '+q.b)].filter(Boolean).join(' ');
+ const msg=!p?(fr?`Bonjour, je cherche : ${what}. Est-ce disponible, et à quel prix ?`:`السلام، نحوس على ${what}. كاين؟ وشحال السومة؟`)
+  :fr?`Bonjour, je voudrais des informations sur : ${what}${q.p?` à ${da(q.p)} DA. Est-il toujours disponible ?`:'. Est-il toujours disponible, et à quel prix ?'}`:`السلام، حاب نسقسي على ${what}${q.p?` بـ ${da(q.p)} دج`:'، شحال السومة'}. مازال كاين؟`;
+ $('boxin').innerHTML=`<img src="img/${(p||has(...cut(cur.s),opt[2])||cur).i}.jpg" alt="${esc(q.n)}" width="300" height="300"><div><h2 id="boxn"><bdi dir="ltr">${esc(q.n)}</bdi></h2><div aria-live="polite">${price(q)}${p?'':`<p class="nb">${t('هاد النسخة ماشي في المحل درك. اسألنا عليها في واتساب.')}</p>`}</div>
+${pickers}<dl>${all.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${ltr(b)}</dd></div>`).join('')}</dl></div>
+<div class="foot"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(msg))}">${t(p?'اطلب في واتساب':'اسأل في واتساب')}</a>${p?`<a class="old" href="#swap" data-w="${phones.indexOf(p)}">${t('عندك تيليفون قديم؟ بدّلو')}</a>`:''}</div>`;
 };
+const open=p=>{cur=p;opt=p.v?[...cut(p.s),p.l]:null;fill();$('box').showModal();$('box').scrollTop=0};
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(phones[b.dataset.i]);else if(e.target.closest('[data-all]')){sec=kind='';cap=0;show();$('shop').scrollIntoView()}};
-$('box').onclick=e=>{const w=e.target.closest('[data-w]');if(w){want=+w.dataset.w;swap()}
+$('box').onclick=e=>{const w=e.target.closest('[data-w]'),o=e.target.closest('[data-o]');
+ if(o){const k=+o.dataset.o,x=o.dataset.x;opt[k]=x;
+  // النسخة لازم تكون كاينة رسميا: كي ما تتوافقش نبدلو الأخرى
+  const vs=cur.v.split(' ').map(cut);if(k<2&&!vs.some(v=>v[0]===opt[0]&&v[1]===opt[1]))opt[1-k]=vs.find(v=>v[k]===x)[1-k];
+  fill();$('box').querySelector(`[data-o="${k}"][data-x="${CSS.escape(x)}"]`).focus({preventScroll:true});return}
+ if(w){want=+w.dataset.w;swap()}
  if(w||e.target===$('box')||e.target.closest('#shut'))$('box').close()};
 const states=['نظيف','خدوش'];
 let want=-1,state=0,brand='';
