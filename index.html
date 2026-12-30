@@ -418,7 +418,6 @@ const caps=[0,50000,70000,90000,110000,200000];
 const mil=n=>fr?`Max ${n/10000} millions`:'حتى '+n/10000+(n<110000?' ملاين':' مليون');
 const other=()=>sec?sec!=='phone':phones.some(p=>p.t);
 const say=n=>other()?fr?n+' produit'+(n>1?'s':''):n===1?'منتوج واحد':n===2?'زوج منتوجات':n+(n&&n<11?' منتوجات':' منتوج'):fr?n+' téléphone'+(n>1?'s':''):n===1?'تيليفون واحد':n===2?'زوج تيليفونات':n+(n&&n<11?' تيليفونات':' تيليفون');
-const qty=c=>fr?c+' pièces':(c===2?'زوج':c)+' حبات';
 const hit=(p,k,c)=>(!sec||type(p)===sec)&&(!k||p.k===k)&&(!c||(p.p&&p.p<=c))&&$('q').value.trim().toLowerCase().split(/\s+/).every(w=>(p.n+' '+p.s).toLowerCase().includes(w));
 const many=(k,c)=>phones.reduce((s,p)=>s+(hit(p,k,c)?p.c||1:0),0);
 const bat=p=>(fr?'Batterie ':'باتري ')+esc(tr(p.b));
@@ -440,7 +439,7 @@ const show=()=>{
  $('list').innerHTML=phones.map((p,i)=>hit(p,kind,cap)?`<article>
 <img src="img/${p.i}.jpg" alt="" width="300" height="300"><h3><bdi dir="ltr">${esc(p.n)}</bdi></h3>
 <p class="spec">${[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&bat(p),p.l&&esc(tr(p.l)),p.x&&esc(tr(p.x))].filter(Boolean).join(' · ')}</p>
-<p class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.500 5 5L20 6.500"/></svg>${t('متوفر')}${p.c?' · '+qty(p.c):''}</p>
+<p class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.500 5 5L20 6.500"/></svg>${t('متوفر')}</p>
 ${price(p)}
 <button type="button" class="btn" data-i="${i}" aria-haspopup="dialog" aria-label="${t('شوف التفاصيل')}: ${esc(p.n)}">${t('شوف التفاصيل')}</button>${heart(key(p))}</article>`:'').join('')
  ||`<div class="none"><p><b>${t('ما كاينش درك.')}</b> ${t('اطلبو ونعيطولك كي يدخل.')}</p><a class="btn" href="#ask">${t('اطلب الموديل')}</a></div>`;
@@ -455,7 +454,7 @@ const fill=()=>{
  const p=cur,me=cut(p),ks=kin(p).map(cut),vs=(p.v||'').split(' ').filter(Boolean).map(cut);
  const chips=(name,k,txt)=>{const has=new Set(ks.map(v=>v[k])),l=[...new Set([...ks,...vs].map(v=>v[k]))].filter(Boolean).sort((a,b)=>a-b||0);return l.length?`<div class="opt" role="group" aria-label="${t(name)}"><b>${t(name)}</b><div>${l.map(x=>`<button type="button" data-o="${k}" data-x="${esc(x)}" aria-pressed="${me[k]===x}"${has.has(x)?'':' disabled'}><bdi>${txt(x)}</bdi>${has.has(x)?'':`<small>${t('غير متوفر')}</small>`}</button>`).join('')}</div></div>`:''};
  const pickers=chips('الرام',0,x=>gb(+x))+chips('التخزين',1,x=>gb(+x))+chips('اللون',2,x=>esc(tr(x)));
- const all=[!ks.length&&[/\//.test(p.s)?'الرام / التخزين':'التخزين',p.s&&`[${p.s}]`],['الباتري',tr(p.b)],!ks.length&&['اللون',tr(p.l)],['الحالة',tr(p.x)],['الضمان',t('6 أشهر')],['متوفر',p.c&&qty(p.c)]].filter(r=>r&&r[1]);
+ const all=[!ks.length&&[/\//.test(p.s)?'الرام / التخزين':'التخزين',p.s&&`[${p.s}]`],['الباتري',tr(p.b)],!ks.length&&['اللون',tr(p.l)],['الحالة',tr(p.x)],['الضمان',t('6 أشهر')]].filter(r=>r&&r[1]);
  $('boxin').innerHTML=`<img src="img/${p.i}.jpg" alt="${esc(p.n)}" width="300" height="300"><div><h2 id="boxn"><bdi dir="ltr">${esc(p.n)}</bdi></h2><div aria-live="polite">${price(p)}</div>
 ${pickers}<dl>${all.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${ltr(b)}</dd></div>`).join('')}</dl></div>
 <div class="foot"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(fr?`Bonjour, je voudrais des informations sur : ${[p.n,p.s,tr(p.l),p.b&&'batterie '+tr(p.b)].filter(Boolean).join(' ')}${p.p?` à ${da(p.p)} DA. Est-il toujours disponible ?`:'. Est-il toujours disponible, et à quel prix ?'}`:`السلام، حاب نسقسي على ${[p.n,p.s,p.l,p.b&&'باتري '+p.b].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:'، شحال السومة'}. مازال كاين؟`))}">${t('اطلب في واتساب')}</a><button type="button" class="btn alt" id="add">${t(cart.includes(key(p))?'شوف السلة':'زيد للسلة')}</button><a class="old" href="#swap" data-w="${phones.indexOf(p)}">${t('عندك تيليفون قديم؟ بدّلو')}</a></div>`;
