@@ -81,12 +81,18 @@ dialog::backdrop{background:#100f0db3}
 .fine{color:var(--soft);font-size:14px;padding-block:14px 44px}
 .none{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:12px;justify-items:start}
 .ask{background:var(--black);color:#fff;padding-block:clamp(36px,5vw,60px)}
-.ask .in,.where .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 56px;align-items:center}
+.ask .in,.swap .in,.where .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 56px;align-items:center}
 .ask p{color:#d8d2c7;margin-top:8px;max-width:46ch}
 form{display:grid;gap:12px}
 label{display:grid;gap:5px;font-weight:500}
 form input{font:inherit;width:100%;height:50px;border:1px solid #4a463e;border-radius:10px;padding:0 14px;background:#1f1d1a;color:#fff}
 form input::placeholder{color:#a8a196}
+.swap{background:#fff;border-top:1px solid var(--line);padding-block:clamp(36px,5vw,60px)}
+.swap p{color:var(--soft);margin-top:8px;max-width:46ch}
+.swap input,.swap select{width:100%;height:50px;border:1px solid #bdb8ae;border-radius:10px;background-color:#fff;color:var(--ink);text-overflow:ellipsis}
+.swap input::placeholder{color:#767168}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+.old{display:flex;align-items:center;justify-content:center;min-height:44px;margin-bottom:-8px;font-weight:500;color:var(--gold2)}
 .ask :focus-visible,header :focus-visible{outline-color:var(--gold)}
 .where{background:#fff;padding-block:clamp(36px,5vw,60px)}
 dl{margin:14px 0 0;display:grid;gap:12px}
@@ -101,7 +107,7 @@ nav{display:none}
 .ban .say{position:relative;z-index:1;padding:96px 16px 20px;background:linear-gradient(transparent,#100f0dd9 60%)}
 .tools{padding-block:14px 12px}#tabs{flex-basis:100%;margin-inline:-16px;padding-inline:16px}select{flex:1}
 #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{padding:12px}.price{font-size:19px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:5}
+nav{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:5}
 nav a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px;font-size:13px;font-weight:500;text-decoration:none}
 nav svg{width:23px}
 html:has(dialog[open]){overflow:hidden}
@@ -132,6 +138,17 @@ dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:
   <p class="fine">آخر تحديث: 30 ديسمبر 2026. الصور رسمية تاع الموديل. إذا اللون ماشي مكتوب، اسألنا عليه. اطلب تصاور التيليفون في واتساب.</p>
 </div>
 
+<section class="swap" id="swap"><div class="in">
+  <div><h2>بدّل تيليفونك</h2><p>قولنا واش عندك وواش تحب تدّي. الرسالة تتحضر في واتساب، وأنت تبعثها ونجاوبوك بالسومة.</p></div>
+  <form id="sw">
+    <label for="mine">التيليفون اللي عندك<input id="mine" placeholder="مثال: iPhone 12 128"></label>
+    <div class="two"><label for="batt">الباتري %<input id="batt" inputmode="numeric" maxlength="3" placeholder="مثال: 85"></label>
+    <label for="cond">الحالة<select id="cond"><option>نقي</option><option>فيه خدوش</option><option>فيه كسرة ولا عيب</option></select></label></div>
+    <label for="want">التيليفون اللي تحبو<select id="want"><option value="">مازال ما اخترتش</option></select></label>
+    <a class="btn" id="swsend" target="_blank" rel="noopener" href="https://wa.me/213655999307">ابعث في واتساب</a>
+  </form>
+</div></section>
+
 <section class="ask" id="ask"><div class="in">
   <div><h2>ما لقيتش الموديل اللي تحوس عليه؟</h2><p>اكتب الموديل والميزانية. الرسالة تتحضر في واتساب، وأنت تبعثها.</p></div>
   <form id="f">
@@ -154,6 +171,7 @@ dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:
 
 <nav aria-label="القائمة">
   <a href="#shop"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM10 20v-5h4v5"/></svg>المتجر</a>
+  <a href="#swap"><svg viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>بدّل</a>
   <a href="#ask"><svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 9v6M9 12h6"/></svg>اطلب موديل</a>
   <a href="#where"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>المحل</a>
   <a href="tel:+213655999307"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.600a12 12 0 0 0 5.900 5.900L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></svg>اتصل</a>
@@ -190,7 +208,7 @@ const phones=[
 ];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const da=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+const da=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 let kind='';
 $('tabs').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${!k}">${k||'الكل'}</button>`).join('');
@@ -210,11 +228,18 @@ const open=p=>{
  const all=[[/\//.test(p.s)?'الرام / التخزين':'التخزين',p.s&&`[${p.s}]`],['الباتري',p.b],['اللون',p.l],['الحالة',p.x],['متوفر',p.c&&(p.c===2?'زوج':p.c)+' حبات']].filter(r=>r[1]);
  $('boxin').innerHTML=`<img src="img/${p.i}.jpg" alt="${esc(p.n)}" width="300" height="300"><div><h2 id="boxn"><bdi dir="ltr">${esc(p.n)}</bdi></h2>${price(p)}
 <dl>${all.map(([a,b])=>`<div><dt>${a}</dt><dd>${ltr(b)}</dd></div>`).join('')}</dl></div>
-<div class="foot"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(`السلام، حاب نسقسي على ${[p.n,p.s,p.l,p.b&&'باتري '+p.b].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:'، شحال السومة'}. مازال كاين؟`))}">اطلب في واتساب</a></div>`;
+<div class="foot"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(`السلام، حاب نسقسي على ${[p.n,p.s,p.l,p.b&&'باتري '+p.b].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:'، شحال السومة'}. مازال كاين؟`))}">اطلب في واتساب</a><a class="old" href="#swap" data-w="${phones.indexOf(p)}">عندك تيليفون قديم؟ بدّلو</a></div>`;
  $('box').showModal();$('box').scrollTop=0;
 };
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(phones[b.dataset.i])};
-$('box').onclick=e=>{if(e.target===$('box')||e.target.closest('#shut'))$('box').close()};
+$('box').onclick=e=>{const w=e.target.closest('[data-w]');if(w){$('want').value=w.dataset.w;swap()}
+ if(w||e.target===$('box')||e.target.closest('#shut'))$('box').close()};
+const iso=s=>'\u2066'+s+'\u2069';
+$('want').append(...phones.map((p,i)=>new Option([iso(p.n+' '+p.s.replace(/ /g,'\u00a0')),p.p&&iso(da(p.p))+' دج'].filter(Boolean).join(' · '),i)));
+const swap=()=>{
+ const m=$('mine').value.trim(),b=+$('batt').value.replace(/\D/g,''),p=phones[$('want').value];
+ $('swsend').href=wa(`السلام، حاب نبدّل ${m||'تيليفوني'}${b&&b<=100?`، الباتري ${b}%`:''}، الحالة: ${$('cond').value}. ${p?`ونحب ندّي ${[p.n,p.s,p.l].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:''}. شحال نزيد؟`:'شحال يسوى؟'}`);
+};
 const link=()=>{
  const m=$('model').value.trim(),b=$('budget').value.replace(/\D/g,'');
  $('send').href=wa(`السلام، نحوس على ${m||'تيليفون'}${b?`، والميزانية ${da(b)} دج`:''}. كي يدخل عيطلي.`);
@@ -222,8 +247,10 @@ const link=()=>{
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);show()};
 $('q').oninput=$('cap').onchange=show;
 $('f').oninput=link;
+$('sw').oninput=swap;
+$('sw').onsubmit=e=>{e.preventDefault();$('swsend').click()};
 $('f').onsubmit=e=>{e.preventDefault();$('send').click()};
-show();link();
+show();link();swap();
 }
 </script>
 </body>
