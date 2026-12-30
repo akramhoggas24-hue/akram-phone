@@ -269,7 +269,7 @@ const FR={
 'آخر تحديث: 30 ديسمبر 2026. الصور رسمية تاع الموديل. إذا اللون ماشي مكتوب، اسألنا عليه. اطلب تصاور التيليفون في واتساب.':"Mise à jour : 30 décembre 2026. Les photos sont celles du modèle officiel. Si la couleur n'est pas indiquée, demandez-nous. Vous pouvez demander les photos du téléphone sur WhatsApp.",
 'بدّل تيليفونك':'Échangez votre téléphone',
 'قولنا واش عندك وواش تحب تدّي. الرسالة تتحضر في واتساب، وأنت تبعثها ونجاوبوك بالسومة.':"Dites-nous ce que vous avez et ce que vous voulez. Le message se prépare dans WhatsApp, vous l'envoyez et on vous répond avec le prix.",
-'خدش خفيف عادي. التيليفون المعاود ما نقبلوهش.':"Une légère rayure ne pose pas de problème. Nous n'acceptons pas les téléphones réparés ou reconditionnés.",'نظيف':'Propre','فيه خدوش خفيفة':'Rayures légères',
+'خدش خفيف عادي. التيليفون المعاود ما نقبلوهش.':"Une légère rayure ne pose pas de problème. Nous n'acceptons pas les téléphones réparés ou reconditionnés.",'نظيف':'Propre','خدوش':'Rayures',
 'التيليفون اللي عندك':'Votre téléphone','مثال: iPhone 12':'Ex. : iPhone 12','الباتري %':'Batterie %','التيليفون اللي تحبو':'Le téléphone que vous voulez','اختار من تيليفونات المحل':'Choisir un téléphone du magasin','ابعث في واتساب':'Envoyer sur WhatsApp',
 'اختار التيليفون':'Choisir le téléphone','مازال ما اخترتش':'Pas encore choisi',
 'ما لقيتش الموديل اللي تحوس عليه؟':'Vous ne trouvez pas votre modèle ?','اكتب الموديل والميزانية. الرسالة تتحضر في واتساب، وأنت تبعثها.':"Écrivez le modèle et le budget. Le message se prépare dans WhatsApp, vous l'envoyez.",
@@ -322,7 +322,7 @@ const open=p=>{
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(phones[b.dataset.i])};
 $('box').onclick=e=>{const w=e.target.closest('[data-w]');if(w){want=+w.dataset.w;swap()}
  if(w||e.target===$('box')||e.target.closest('#shut'))$('box').close()};
-const states=['نظيف','فيه خدوش خفيفة'];
+const states=['نظيف','خدوش'];
 let want=-1,state=0,brand='';
 const sub=p=>[p.s&&`<bdi dir="ltr">${esc(p.s)}</bdi>`,p.b&&bat(p),p.l&&esc(tr(p.l))].filter(Boolean).join(' · ');
 const swap=()=>{
@@ -331,8 +331,8 @@ const swap=()=>{
  $('want').innerHTML=p?`<img src="img/${p.i}.jpg" alt="" width="52" height="52"><span><b><bdi dir="ltr">${esc(p.n)}</bdi></b><small>${p.p?`<bdi dir="ltr">${da(p.p)}</bdi> ${t('دج')}`:''}${p.p&&p.l?' · ':''}${p.l?esc(tr(p.l)):''}</small></span>${go}`
   :`<svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg><span>${t('اختار من تيليفونات المحل')}</span>${go}`;
  $('swsend').href=wa(fr
-  ?`Bonjour, je voudrais échanger mon ${m||'téléphone'} (${state?'rayures légères':'propre'}, jamais réparé)${b&&b<=100?`, batterie ${b}%`:''}${p?`, contre ${[p.n,p.s,tr(p.l)].filter(Boolean).join(' ')}${p.p?` à ${da(p.p)} DA`:''}. Combien dois-je ajouter ?`:'. Vous le reprenez à combien ?'}`
-  :`السلام، حاب نبدّل ${m||'تيليفوني'}، ${states[state]}، ماشي معاود${b&&b<=100?`، الباتري ${b}%`:''}. ${p?`ونحب ندّي ${[p.n,p.s,p.l].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:''}. شحال نزيد؟`:'شحال يسوى؟'}`);
+  ?`Bonjour, je voudrais échanger mon ${m||'téléphone'} (${state?'avec rayures':'propre'}, jamais réparé)${b&&b<=100?`, batterie ${b}%`:''}${p?`, contre ${[p.n,p.s,tr(p.l)].filter(Boolean).join(' ')}${p.p?` à ${da(p.p)} DA`:''}. Combien dois-je ajouter ?`:'. Vous le reprenez à combien ?'}`
+  :`السلام، حاب نبدّل ${m||'تيليفوني'}، ${state?'فيه خدوش':'نظيف'}، ماشي معاود${b&&b<=100?`، الباتري ${b}%`:''}. ${p?`ونحب ندّي ${[p.n,p.s,p.l].filter(Boolean).join(' ')}${p.p?` بـ ${da(p.p)} دج`:''}. شحال نزيد؟`:'شحال يسوى؟'}`);
 };
 const rows=()=>{
  $('pk').innerHTML=['',...new Set(phones.map(p=>p.k))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===brand}">${k||t('الكل')}</button>`).join('');
